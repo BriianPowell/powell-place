@@ -108,7 +108,13 @@ export const site = {
   experience: [
     {
       organization: 'McKinsey & Company',
-      duration: '2024 - Present',
+      duration: '2026 - Present',
+      title: 'Senior Engineer II',
+      bullets: [],
+    },
+    {
+      organization: 'McKinsey & Company',
+      duration: '2024 - 2026',
       title: 'Senior Engineer I',
       bullets: [],
     },
