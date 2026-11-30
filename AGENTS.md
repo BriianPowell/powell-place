@@ -18,6 +18,24 @@ ran.
 For focused work, targeted commands are useful during development, but
 `npm run check` is the final baseline.
 
+`npm run check` and `npm run build` (plain `next build`) do not run the
+OpenNext Cloudflare build, which is what Cloudflare actually runs. When
+changing dependencies or deployment config, also run
+`npx opennextjs-cloudflare build`.
+
+## Environment
+
+- Node version is pinned in `.nvmrc` (CI reads it too). Locally, `.envrc`
+  loads it through direnv/nix; if `node`/`npm` are missing, run commands via
+  `direnv exec . <cmd>`.
+- `next`, `eslint-config-next`, `@opennextjs/cloudflare`, and `wrangler` are
+  coupled: the adapter refuses unsupported Next versions and requires a
+  `wrangler` range. Bump them together and verify with the OpenNext build.
+- Dependency updates come from self-hosted Renovate (`renovate.json`; the
+  CronJob lives in the `k3s-collective` repo, `apps/utilities/renovate`).
+  Minor/patch automerge after CI; majors and the Next/OpenNext/wrangler group
+  are reviewed PRs.
+
 ## Commands
 
 - `npm run dev` - generate the blog manifest, then start Next.js dev server.

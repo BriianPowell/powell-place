@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices"],
+  "enabledManagers": ["npm", "github-actions", "nvm"],
+  "labels": ["dependencies"],
+  "dependencyDashboard": true,
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Minor, patch, digest and pin updates automerge once CI passes. Majors always open a PR for review.",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "description": "A major version is never merged unattended.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "major"]
+    },
+    {
+      "description": "Next.js, the OpenNext Cloudflare adapter and wrangler must move together: the adapter refuses to build unsupported Next versions and pins a wrangler range. `npm run check` does not run the OpenNext build, so these are always reviewed PRs.",
+      "groupName": "next + opennext + wrangler",
+      "matchPackageNames": [
+        "next",
+        "eslint-config-next",
+        "@opennextjs/cloudflare",
+        "wrangler"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Runtime version in .nvmrc is a deliberate choice; keep Node bumps as reviewed PRs.",
+      "matchManagers": ["nvm"],
+      "automerge": false
+    }
+  ]
+}
