@@ -4,68 +4,7 @@ import { sendContactEmail } from '@/lib/contact/resend'
 import { contactRequestSchema, formatZodError } from '@/lib/contact/schema'
 import { verifyTurnstileToken } from '@/lib/contact/turnstile'
 
-const CONTACT_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
-const CONTACT_RATE_LIMIT_MAX_REQUESTS = 3
-const CONTACT_RATE_LIMIT_MAX_BUCKETS = 1000
 const CONTACT_REQUEST_BODY_MAX_CHARS = 8 * 1024
-
-type ContactRateLimitBucket = {
-  count: number
-  resetAt: number
-}
-
-const contactRateLimitBuckets = new Map<string, ContactRateLimitBucket>()
-
-function pruneExpiredRateLimitBuckets(now: number) {
-  for (const [key, bucket] of contactRateLimitBuckets) {
-    if (bucket.resetAt <= now) {
-      contactRateLimitBuckets.delete(key)
-    }
-  }
-}
-
-function getClientRateLimitKey(request: Request) {
-  const forwardedFor = request.headers.get('x-forwarded-for')?.split(',')[0]
-  const ipAddress =
-    request.headers.get('cf-connecting-ip') ?? forwardedFor?.trim()
-
-  if (ipAddress) return ipAddress
-
-  return `unknown:${request.headers.get('user-agent') ?? 'anonymous'}`
-}
-
-function isContactRateLimited(request: Request) {
-  const now = Date.now()
-  const key = getClientRateLimitKey(request)
-  const currentBucket = contactRateLimitBuckets.get(key)
-
-  if (contactRateLimitBuckets.size > CONTACT_RATE_LIMIT_MAX_BUCKETS) {
-    pruneExpiredRateLimitBuckets(now)
-
-    const oldestKey = contactRateLimitBuckets.keys().next().value
-    if (
-      contactRateLimitBuckets.size > CONTACT_RATE_LIMIT_MAX_BUCKETS &&
-      oldestKey
-    ) {
-      contactRateLimitBuckets.delete(oldestKey)
-    }
-  }
-
-  if (!currentBucket || currentBucket.resetAt <= now) {
-    contactRateLimitBuckets.set(key, {
-      count: 1,
-      resetAt: now + CONTACT_RATE_LIMIT_WINDOW_MS,
-    })
-    return false
-  }
-
-  if (currentBucket.count >= CONTACT_RATE_LIMIT_MAX_REQUESTS) {
-    return true
-  }
-
-  currentBucket.count += 1
-  return false
-}
 
 function hasJsonContentType(request: Request) {
   const contentType = request.headers.get('content-type')
@@ -90,13 +29,6 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: 'Contact form is not configured' },
       { status: 503 }
-    )
-  }
-
-  if (isContactRateLimited(request)) {
-    return NextResponse.json(
-      { error: 'Too many messages. Please try again later.' },
-      { status: 429 }
     )
   }
 

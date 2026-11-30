@@ -22,8 +22,6 @@ vi.mock('@/lib/contact/turnstile', () => ({
 
 const { POST } = await import('./route')
 
-let requestCount = 0
-
 function createContactRequest({
   body = {
     email: 'test@example.com',
@@ -38,12 +36,9 @@ function createContactRequest({
   contentType?: string
   headers?: HeadersInit
 } = {}) {
-  requestCount += 1
-
   return new Request('https://powell.place/api/contact', {
     method: 'POST',
     headers: {
-      'cf-connecting-ip': `192.0.2.${requestCount}`,
       'content-type': contentType,
       ...headers,
     },
@@ -168,29 +163,6 @@ describe('POST /api/contact', () => {
       error: 'Anti-bot check failed',
     })
     expect(sendContactEmail).not.toHaveBeenCalled()
-  })
-
-  it('rate limits repeated contact requests from the same client', async () => {
-    const repeatedClientHeaders = {
-      'cf-connecting-ip': '203.0.113.10',
-    }
-
-    for (let requestIndex = 0; requestIndex < 3; requestIndex += 1) {
-      const response = await POST(
-        createContactRequest({ headers: repeatedClientHeaders })
-      )
-
-      expect(response.status).toBe(200)
-    }
-
-    const response = await POST(
-      createContactRequest({ headers: repeatedClientHeaders })
-    )
-
-    expect(response.status).toBe(429)
-    expect(await readJson(response)).toEqual({
-      error: 'Too many messages. Please try again later.',
-    })
   })
 
   it('sends email after validation and Turnstile verification', async () => {

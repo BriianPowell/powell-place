@@ -8,22 +8,13 @@ import {
   useRef,
   useState,
 } from 'react'
-
-const WINDOW_DEFAULTS = {
-  width: 1040,
-  height: 720,
-  minWidth: 420,
-  minHeight: 360,
-} as const
-
-const CENTERED_RESTORE_INSET = 48
-
-type WindowRect = {
-  x: number
-  y: number
-  width: number
-  height: number
-}
+import {
+  centeredRect,
+  clampRect,
+  HYDRATION_RECT,
+  maximizedRect,
+  type WindowRect,
+} from './windowGeometry'
 
 type DragSession = {
   target: HTMLElement
@@ -41,69 +32,6 @@ type ResizeSession = {
   pointerY: number
   originWidth: number
   originHeight: number
-}
-
-function clampRect(rect: WindowRect, bounds: DOMRect): WindowRect {
-  const { minWidth, minHeight } = WINDOW_DEFAULTS
-  const availableWidth = Math.max(0, bounds.width)
-  const availableHeight = Math.max(0, bounds.height)
-  const width = Math.min(
-    availableWidth,
-    Math.max(Math.min(minWidth, availableWidth), rect.width)
-  )
-  const height = Math.min(
-    availableHeight,
-    Math.max(Math.min(minHeight, availableHeight), rect.height)
-  )
-  const maxX = Math.max(0, bounds.width - width)
-  const maxY = Math.max(0, bounds.height - height)
-
-  return {
-    width,
-    height,
-    x: Math.min(Math.max(0, rect.x), maxX),
-    y: Math.min(Math.max(0, rect.y), maxY),
-  }
-}
-
-function centeredRect(bounds: DOMRect): WindowRect {
-  const availableWidth =
-    bounds.width > WINDOW_DEFAULTS.minWidth + CENTERED_RESTORE_INSET * 2
-      ? bounds.width - CENTERED_RESTORE_INSET * 2
-      : bounds.width
-  const availableHeight =
-    bounds.height > WINDOW_DEFAULTS.minHeight + CENTERED_RESTORE_INSET * 2
-      ? bounds.height - CENTERED_RESTORE_INSET * 2
-      : bounds.height
-  const width = Math.min(WINDOW_DEFAULTS.width, Math.max(0, availableWidth))
-  const height = Math.min(WINDOW_DEFAULTS.height, Math.max(0, availableHeight))
-
-  return clampRect(
-    {
-      x: (bounds.width - width) / 2,
-      y: (bounds.height - height) / 2,
-      width,
-      height,
-    },
-    bounds
-  )
-}
-
-function maximizedRect(bounds: DOMRect): WindowRect {
-  return {
-    x: 0,
-    y: 0,
-    width: bounds.width,
-    height: bounds.height,
-  }
-}
-
-/** Same on server and first client paint — centering runs in useLayoutEffect after hydration. */
-const HYDRATION_RECT: WindowRect = {
-  x: 0,
-  y: 0,
-  width: WINDOW_DEFAULTS.width,
-  height: WINDOW_DEFAULTS.height,
 }
 
 export function useDraggableResizable() {

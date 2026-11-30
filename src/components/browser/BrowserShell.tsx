@@ -137,28 +137,27 @@ export function BrowserShell({ children }: BrowserShellProps) {
         <BrowserToolbar address={getAddressForPath(pathname)} />
 
         <div className={styles.contentShell}>
-          <menu
+          <nav
             className={`${tabStyles.tabBar} win95Scrollbar`}
-            role="tablist"
-            aria-label="Open pages"
+            aria-label="Pages"
           >
-            {tabs.map((tab) => (
-              <li
-                key={tab.id}
-                className={`${tabStyles.tabItem} ${active === tab.id ? tabStyles.tabItemActive : ''}`}
-                role="tab"
-                aria-selected={active === tab.id}
-              >
-                <Link
-                  href={tab.path}
-                  className={tabStyles.tab}
-                  aria-current={active === tab.id ? 'page' : undefined}
+            <ul className={tabStyles.tabList}>
+              {tabs.map((tab) => (
+                <li
+                  key={tab.id}
+                  className={`${tabStyles.tabItem} ${active === tab.id ? tabStyles.tabItemActive : ''}`}
                 >
-                  {tab.label}
-                </Link>
-              </li>
-            ))}
-          </menu>
+                  <Link
+                    href={tab.path}
+                    className={tabStyles.tab}
+                    aria-current={active === tab.id ? 'page' : undefined}
+                  >
+                    {tab.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <div className={styles.contentFrame}>
             <Win98ScrollViewport className={styles.viewport}>
               {children}

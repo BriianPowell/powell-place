@@ -1,17 +1,15 @@
 import { z } from 'zod'
+import { isControlCharacter } from './text'
 
 export const CONTACT_EMAIL_MAX_LENGTH = 254
 export const CONTACT_FULLNAME_MAX_LENGTH = 80
 export const CONTACT_MESSAGE_MAX_LENGTH = 2000
 
 function hasControlCharacter(value: string) {
-  return Array.from(value).some((char) => {
-    const charCode = char.charCodeAt(0)
-    return charCode <= 31 || charCode === 127
-  })
+  return Array.from(value).some(isControlCharacter)
 }
 
-export const contactMessageSchema = z.object({
+const contactMessageSchema = z.object({
   email: z
     .string()
     .trim()

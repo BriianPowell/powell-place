@@ -16,11 +16,19 @@ const contentSecurityPolicy = [
   'upgrade-insecure-requests',
 ].join('; ')
 
+// Enforced in production only: React dev tooling needs `eval`, and
+// `upgrade-insecure-requests` breaks plain-http localhost in some browsers.
+const isProduction = process.env.NODE_ENV === 'production'
+
 const securityHeaders = [
-  {
-    key: 'Content-Security-Policy-Report-Only',
-    value: contentSecurityPolicy,
-  },
+  ...(isProduction
+    ? [
+        {
+          key: 'Content-Security-Policy',
+          value: contentSecurityPolicy,
+        },
+      ]
+    : []),
   {
     key: 'Permissions-Policy',
     value:

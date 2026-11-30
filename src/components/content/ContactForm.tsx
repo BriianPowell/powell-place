@@ -9,49 +9,15 @@ import {
   formatZodError,
   parseContactFormData,
 } from '@/lib/contact/schema'
+import {
+  hasSentContactMessage,
+  rememberContactMessageSent,
+} from './contactSentFlag'
 import styles from './styles/contactForm.module.css'
 import { TurnstileWidget } from './TurnstileWidget'
 import { useContactDraft } from './useContactDraft'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
-
-const contactMessageSentKey = 'powell-place:contact-message-sent-at'
-const contactMessageSentTtlMs = 24 * 60 * 60 * 1000
-
-function hasSentContactMessage() {
-  let sentAt: string | null
-
-  try {
-    sentAt = window.localStorage.getItem(contactMessageSentKey)
-  } catch {
-    return false
-  }
-
-  if (!sentAt) return false
-
-  const sentAtTime = Date.parse(sentAt)
-  if (
-    Number.isNaN(sentAtTime) ||
-    Date.now() - sentAtTime > contactMessageSentTtlMs
-  ) {
-    try {
-      window.localStorage.removeItem(contactMessageSentKey)
-    } catch {
-      // Browsers can disable storage in private or hardened modes.
-    }
-    return false
-  }
-
-  return true
-}
-
-function rememberContactMessageSent() {
-  try {
-    window.localStorage.setItem(contactMessageSentKey, new Date().toISOString())
-  } catch {
-    // Browsers can disable storage in private or hardened modes.
-  }
-}
 
 export function ContactForm() {
   const [state, setState] = useState<FormState>('idle')
@@ -59,6 +25,7 @@ export function ContactForm() {
   const [errorMessage, setErrorMessage] = useState('')
   const [turnstileToken, setTurnstileToken] = useState('')
   const [turnstileResetKey, setTurnstileResetKey] = useState(0)
+  const isLocked = state === 'submitting' || state === 'success'
   const handleTurnstileTokenChange = useCallback((token: string) => {
     setTurnstileToken(token)
   }, [])
@@ -143,7 +110,7 @@ export function ContactForm() {
           required
           value={draft.fullname}
           onChange={(event) => updateDraft('fullname', event.target.value)}
-          disabled={state === 'submitting' || state === 'success'}
+          disabled={isLocked}
         />
         <input
           className={styles.input}
@@ -157,7 +124,7 @@ export function ContactForm() {
           required
           value={draft.email}
           onChange={(event) => updateDraft('email', event.target.value)}
-          disabled={state === 'submitting' || state === 'success'}
+          disabled={isLocked}
         />
       </div>
       <textarea
@@ -169,7 +136,7 @@ export function ContactForm() {
         required
         value={draft.message}
         onChange={(event) => updateDraft('message', event.target.value)}
-        disabled={state === 'submitting' || state === 'success'}
+        disabled={isLocked}
       />
       <TurnstileWidget
         className={styles.turnstileWrap}
@@ -180,9 +147,7 @@ export function ContactForm() {
       <button
         type="submit"
         className={`${styles.submitBtn} win98Button`}
-        disabled={
-          state === 'submitting' || state === 'success' || !turnstileToken
-        }
+        disabled={isLocked || !turnstileToken}
       >
         {state === 'submitting'
           ? 'Sending...'

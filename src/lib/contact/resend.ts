@@ -1,3 +1,5 @@
+import { isControlCharacter } from './text'
+
 type ContactEmailPayload = {
   email: string
   fullname: string
@@ -39,10 +41,7 @@ function formatContactMessage({
 
 export function formatContactSubjectName(fullname: string) {
   return Array.from(fullname)
-    .map((char) => {
-      const charCode = char.charCodeAt(0)
-      return charCode <= 31 || charCode === 127 ? ' ' : char
-    })
+    .map((char) => (isControlCharacter(char) ? ' ' : char))
     .join('')
     .replace(/\s+/g, ' ')
     .trim()
