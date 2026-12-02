@@ -3,7 +3,9 @@
   "extends": ["config:best-practices"],
   "enabledManagers": ["npm", "github-actions", "nvm"],
   "labels": ["dependencies"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 5,
   "packageRules": [
