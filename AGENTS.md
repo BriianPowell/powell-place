@@ -56,6 +56,8 @@ changing dependencies or deployment config, also run
 
 - `src/app/(site)/` - visible site routes for About, Resume, Blog, and Contact.
 - `src/app/api/contact/` - contact form POST endpoint.
+- `src/app/api/csp-report/` - receives CSP violation reports and logs a trimmed
+  summary (parsing lives in `src/lib/cspReport.ts`).
 - `src/components/browser/` - browser chrome, toolbar, tabs, status bar, and
   custom scroll viewport.
 - `src/components/desktop/` - desktop shell, taskbar, profile panel, wallpaper
@@ -92,6 +94,13 @@ changing dependencies or deployment config, also run
   provider configuration in `src/lib/contact/config.ts`.
 - Preserve server-side Turnstile verification before sending email, and keep
   Resend integration boundaries in `src/lib/contact/resend.ts`.
+- The Content-Security-Policy in `next.config.ts` is enforced in production.
+  When adding a third-party script, frame, image host, or API call, add its
+  origin to the policy and check the browser console for CSP violations.
+- Contact rate limiting lives at the edge (Cloudflare WAF rule), not in the
+  route; do not reintroduce an in-memory limiter (per-isolate on Workers).
+- Pure window geometry lives in `src/components/browser/windowGeometry.ts`
+  (tested); keep `useDraggableResizable.ts` to React state and pointer wiring.
 - Return user-safe contact API errors; do not expose secrets, raw provider
   failures, or production-sensitive details.
 - Do not edit generated/build output such as `.next/`, `.open-next/`,

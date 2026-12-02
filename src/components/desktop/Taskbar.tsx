@@ -40,7 +40,6 @@ export function Taskbar() {
   return (
     <footer
       className={styles.taskbar}
-      role="contentinfo"
       aria-label="Taskbar"
       onPointerDown={deactivateBrowser}
     >
@@ -76,11 +75,7 @@ export function Taskbar() {
 
       <div className={styles.tray} aria-label="Notification area">
         <TrayInternetIcon />
-        <time
-          className={styles.clock}
-          dateTime={time ?? undefined}
-          suppressHydrationWarning
-        >
+        <time className={styles.clock} suppressHydrationWarning>
           {time ?? '—:—'}
         </time>
       </div>

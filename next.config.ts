@@ -1,5 +1,10 @@
 import type { NextConfig } from 'next'
 
+// Violations are POSTed here (see src/app/api/csp-report/route.ts). `report-uri`
+// covers older browsers; `report-to` + `Reporting-Endpoints` the modern API.
+const cspReportPath = '/api/csp-report'
+const cspReportGroup = 'csp-endpoint'
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -14,6 +19,8 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   'upgrade-insecure-requests',
+  `report-uri ${cspReportPath}`,
+  `report-to ${cspReportGroup}`,
 ].join('; ')
 
 // Enforced in production only: React dev tooling needs `eval`, and
@@ -26,6 +33,10 @@ const securityHeaders = [
         {
           key: 'Content-Security-Policy',
           value: contentSecurityPolicy,
+        },
+        {
+          key: 'Reporting-Endpoints',
+          value: `${cspReportGroup}="${cspReportPath}"`,
         },
       ]
     : []),

@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect } from 'react'
-import { desktopWallpapers } from '@/data/wallpapers'
-
-const WALLPAPER_REVEAL_TIMEOUT_MS = 4000
+import {
+  desktopWallpapers,
+  WALLPAPER_REVEAL_TIMEOUT_MS,
+} from '@/data/wallpapers'
 
 function chooseWallpaperIndex() {
   const randomValue =

@@ -8,7 +8,6 @@ export function activeTabFromPath(pathname: string): TabId {
   if (pathname.startsWith('/resume')) return 'resume'
   if (pathname.startsWith('/blog')) return 'blog'
   if (pathname.startsWith('/contact')) return 'contact'
-  if (pathname === '/' || pathname.startsWith('/about')) return 'about'
   return 'about'
 }
 

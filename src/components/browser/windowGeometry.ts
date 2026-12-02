@@ -78,3 +78,25 @@ export const HYDRATION_RECT: WindowRect = {
   width: WINDOW_DEFAULTS.width,
   height: WINDOW_DEFAULTS.height,
 }
+
+export type PointerInteractionKind = 'drag' | 'resize'
+
+/**
+ * Rect for a drag (moves) or resize (grows from the top-left): the pointer delta
+ * is applied to the interaction's `origin`, everything else comes from `current`.
+ */
+export function applyPointerDelta(
+  kind: PointerInteractionKind,
+  origin: WindowRect,
+  current: WindowRect,
+  dx: number,
+  dy: number,
+  bounds: Bounds
+): WindowRect {
+  return clampRect(
+    kind === 'drag'
+      ? { ...current, x: origin.x + dx, y: origin.y + dy }
+      : { ...current, width: origin.width + dx, height: origin.height + dy },
+    bounds
+  )
+}

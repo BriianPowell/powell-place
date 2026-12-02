@@ -9,29 +9,27 @@ import {
   useState,
 } from 'react'
 import {
+  applyPointerDelta,
   centeredRect,
   clampRect,
   HYDRATION_RECT,
   maximizedRect,
+  type PointerInteractionKind,
   type WindowRect,
 } from './windowGeometry'
 
-type DragSession = {
+type PointerSession = {
+  kind: PointerInteractionKind
   target: HTMLElement
   pointerId: number
   pointerX: number
   pointerY: number
-  originX: number
-  originY: number
+  origin: WindowRect
 }
 
-type ResizeSession = {
-  target: HTMLElement
-  pointerId: number
-  pointerX: number
-  pointerY: number
-  originWidth: number
-  originHeight: number
+const INTERACTION_CURSOR: Record<PointerInteractionKind, string> = {
+  drag: 'move',
+  resize: 'nwse-resize',
 }
 
 export function useDraggableResizable() {
@@ -40,8 +38,7 @@ export function useDraggableResizable() {
   const [isMaximized, setIsMaximized] = useState(false)
   const [isPositionReady, setIsPositionReady] = useState(false)
   const restoreRect = useRef<WindowRect | null>(null)
-  const dragSession = useRef<DragSession | null>(null)
-  const resizeSession = useRef<ResizeSession | null>(null)
+  const pointerSession = useRef<PointerSession | null>(null)
 
   const getBounds = useCallback(() => {
     return (
@@ -70,58 +67,39 @@ export function useDraggableResizable() {
 
   useEffect(() => {
     const onPointerMove = (event: PointerEvent) => {
-      if (!desktopRef.current?.isConnected) return
+      const session = pointerSession.current
+      if (!session || !desktopRef.current?.isConnected) return
 
-      if (dragSession.current) {
-        const { pointerX, pointerY, originX, originY } = dragSession.current
-        const dx = event.clientX - pointerX
-        const dy = event.clientY - pointerY
-        setRect((current) =>
-          clampRect(
-            {
-              ...current,
-              x: originX + dx,
-              y: originY + dy,
-            },
-            getBounds()
-          )
+      const dx = event.clientX - session.pointerX
+      const dy = event.clientY - session.pointerY
+      setRect((current) =>
+        applyPointerDelta(
+          session.kind,
+          session.origin,
+          current,
+          dx,
+          dy,
+          getBounds()
         )
-      }
-
-      if (resizeSession.current) {
-        const { pointerX, pointerY, originWidth, originHeight } =
-          resizeSession.current
-        const dx = event.clientX - pointerX
-        const dy = event.clientY - pointerY
-        setRect((current) =>
-          clampRect(
-            {
-              ...current,
-              width: originWidth + dx,
-              height: originHeight + dy,
-            },
-            getBounds()
-          )
-        )
-      }
+      )
     }
 
-    const releaseCapture = (session: DragSession | ResizeSession | null) => {
-      if (!session) return
-      try {
-        session.target.releasePointerCapture(session.pointerId)
-      } catch {
-        /* pointer already released */
-      }
+    const resetInteraction = () => {
+      pointerSession.current = null
+      document.body.style.userSelect = ''
+      document.body.style.cursor = ''
     }
 
     const endInteraction = () => {
-      releaseCapture(dragSession.current)
-      releaseCapture(resizeSession.current)
-      dragSession.current = null
-      resizeSession.current = null
-      document.body.style.userSelect = ''
-      document.body.style.cursor = ''
+      const session = pointerSession.current
+      if (session) {
+        try {
+          session.target.releasePointerCapture(session.pointerId)
+        } catch {
+          /* pointer already released */
+        }
+      }
+      resetInteraction()
     }
 
     window.addEventListener('pointermove', onPointerMove)
@@ -132,12 +110,27 @@ export function useDraggableResizable() {
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', endInteraction)
       window.removeEventListener('pointercancel', endInteraction)
-      dragSession.current = null
-      resizeSession.current = null
-      document.body.style.userSelect = ''
-      document.body.style.cursor = ''
+      resetInteraction()
     }
   }, [getBounds])
+
+  const beginInteraction = useCallback(
+    (event: ReactPointerEvent<HTMLElement>, kind: PointerInteractionKind) => {
+      event.preventDefault()
+      event.currentTarget.setPointerCapture(event.pointerId)
+      pointerSession.current = {
+        kind,
+        target: event.currentTarget,
+        pointerId: event.pointerId,
+        pointerX: event.clientX,
+        pointerY: event.clientY,
+        origin: rect,
+      }
+      document.body.style.userSelect = 'none'
+      document.body.style.cursor = INTERACTION_CURSOR[kind]
+    },
+    [rect]
+  )
 
   const startDrag = useCallback(
     (event: ReactPointerEvent<HTMLElement>) => {
@@ -145,20 +138,9 @@ export function useDraggableResizable() {
       if (isMaximized) return
       if ((event.target as HTMLElement).closest('button, a')) return
 
-      event.preventDefault()
-      event.currentTarget.setPointerCapture(event.pointerId)
-      dragSession.current = {
-        target: event.currentTarget,
-        pointerId: event.pointerId,
-        pointerX: event.clientX,
-        pointerY: event.clientY,
-        originX: rect.x,
-        originY: rect.y,
-      }
-      document.body.style.userSelect = 'none'
-      document.body.style.cursor = 'move'
+      beginInteraction(event, 'drag')
     },
-    [isMaximized, rect.x, rect.y]
+    [beginInteraction, isMaximized]
   )
 
   const startResize = useCallback(
@@ -166,21 +148,10 @@ export function useDraggableResizable() {
       if (event.button !== 0) return
       if (isMaximized) return
 
-      event.preventDefault()
       event.stopPropagation()
-      event.currentTarget.setPointerCapture(event.pointerId)
-      resizeSession.current = {
-        target: event.currentTarget,
-        pointerId: event.pointerId,
-        pointerX: event.clientX,
-        pointerY: event.clientY,
-        originWidth: rect.width,
-        originHeight: rect.height,
-      }
-      document.body.style.userSelect = 'none'
-      document.body.style.cursor = 'nwse-resize'
+      beginInteraction(event, 'resize')
     },
-    [isMaximized, rect.width, rect.height]
+    [beginInteraction, isMaximized]
   )
 
   const toggleMaximize = useCallback(() => {

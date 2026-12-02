@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { FaviconAnimator } from '@/components/FaviconAnimator'
 import { site } from '@/data/site'
+import { WALLPAPER_REVEAL_TIMEOUT_MS } from '@/data/wallpapers'
 import { icons } from '@/lib/icons'
 import {
   getPersonJsonLd,
@@ -70,8 +71,7 @@ export default function RootLayout({
         <FaviconAnimator />
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              'window.setTimeout(function(){document.documentElement.classList.remove("desktop-wallpaper-loading")},4000)',
+            __html: `window.setTimeout(function(){document.documentElement.classList.remove("desktop-wallpaper-loading")},${WALLPAPER_REVEAL_TIMEOUT_MS})`,
           }}
         />
         <noscript>

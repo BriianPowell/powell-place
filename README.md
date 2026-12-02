@@ -99,6 +99,7 @@ Import `src/theme/desktop.css` for design tokens (`--chrome-face`, `--font-win95
 | `src/content/blog/`       | Markdown blog posts and generated manifest                    |
 | `src/app/(site)/`         | `/about`, `/resume`, `/blog`, `/contact`                      |
 | `src/app/api/contact/`    | Contact form POST handler                                     |
+| `src/app/api/csp-report/` | CSP violation report receiver (logs to Workers Logs)          |
 
 ## Lint and format
 
@@ -159,5 +160,12 @@ deployments.
 
 Cloudflare WAF rate limiting protects `POST /api/contact` at the edge. The
 current zone entitlement supports a 10-second sampling period and mitigation
-timeout, so the deployed edge rule blocks bursts above 3 requests per 10 seconds;
-the app-level limiter remains as a longer-window backup.
+timeout, so the deployed edge rule blocks bursts above 3 requests per 10 seconds.
+The route has no in-app limiter (an in-memory limiter is per-isolate and
+ineffective on Workers); Turnstile and the request body size cap are the
+app-level protections.
+
+In production, `next.config.ts` enforces a Content-Security-Policy and sends
+violation reports to `POST /api/csp-report`, which logs a trimmed summary to
+Workers Logs. If a new third-party script, frame, image host, or API call is
+blocked, add its origin to the policy in `next.config.ts`.

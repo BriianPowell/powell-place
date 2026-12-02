@@ -7,3 +7,6 @@ export const desktopWallpapers = [
   '/wallpapers/6.webp',
   '/wallpapers/7.gif',
 ] as const
+
+/** How long to wait for a wallpaper before revealing the desktop anyway. */
+export const WALLPAPER_REVEAL_TIMEOUT_MS = 4000
