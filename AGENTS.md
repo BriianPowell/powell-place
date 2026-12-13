@@ -46,10 +46,9 @@ changing dependencies or deployment config, also run
 - `npm run typecheck` - run `tsc --noEmit`.
 - `npm run lint` / `npm run lint:fix` - run ESLint check or autofix.
 - `npm run format` / `npm run format:check` - run Prettier write or check.
-- `npm run preview` - build with OpenNext Cloudflare and preview the preview
-  environment.
-- `npm run deploy` / `npm run deploy:preview` - build and deploy production or
-  preview Workers environments.
+- `npm run preview` - build with OpenNext Cloudflare and preview locally.
+- `npm run deploy` - build and deploy production. `npm run deploy:preview` builds and
+  uploads a version only (a Preview URL, no production change).
 - `npm run cf-typegen` - generate Cloudflare environment types with Wrangler.
 
 ## Layout

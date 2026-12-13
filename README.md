@@ -122,18 +122,23 @@ ESLint rules match [collective/.eslintrc.js](https://github.com/BriianPowell/col
 This app deploys to Cloudflare Workers through the OpenNext Cloudflare adapter. The older `@cloudflare/next-on-pages` adapter is deprecated for modern Next.js apps.
 
 ```bash
-npm run preview          # build and preview the preview env locally
+npm run preview          # build and preview locally
 npm run deploy           # build and deploy the production env
-npm run deploy:preview   # build and deploy the preview env
+npm run deploy:preview   # build and upload a version (preview URL only; production is untouched)
 ```
 
 Cloudflare Workers Builds should use:
 
 - Build command: `npm run generate:blog && npx opennextjs-cloudflare build`
 - Deploy command: `npx opennextjs-cloudflare deploy --env production`
+- Non-production branches (every branch except `main`), deploy command:
+  `npx opennextjs-cloudflare upload`
 
 That keeps the dashboard deploy pointed at the `production` Wrangler
-environment instead of the top-level fallback environment.
+environment instead of the top-level fallback environment. Branch builds only
+upload a version, which gets a Preview URL; they never change production. Do not
+use `deploy` for branches: Workers Builds sets `WRANGLER_CI_OVERRIDE_NAME`, so any
+`deploy --env <name>` replaces the production Worker whatever the config says.
 
 Set these variables in Cloudflare Workers build/runtime settings. Use placeholders
 from `.env.example` locally; do not commit real secret values.
@@ -155,8 +160,9 @@ Cloudflare secrets. Non-secret public values such as
 low-traffic site.
 
 Production deploys to the `powell.place` custom domain with `workers_dev`
-disabled. The preview environment keeps `workers_dev` enabled for preview-only
-deployments.
+disabled. `preview_urls` is on, so each uploaded branch version has its own
+Preview URL; protect those with Cloudflare Access (Worker settings, Domains &
+Routes, Preview URLs).
 
 Cloudflare WAF rate limiting protects `POST /api/contact` at the edge. The
 current zone entitlement supports a 10-second sampling period and mitigation

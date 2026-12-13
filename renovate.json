@@ -51,6 +51,16 @@
       "rebaseWhen": "conflicted"
     },
     {
+      "description": "postcss is both a direct dependency and an npm override (to force next's nested copy up). Renovate's lockfile-only bump of it fails with npm EOVERRIDE, so leave it to `npm update`; the ^8.5.10 range already allows newer 8.x.",
+      "matchPackageNames": ["postcss"],
+      "enabled": false
+    },
+    {
+      "description": "@testing-library/jest-dom 8 needs vitest 5 as a peer, and this repo is on vitest 4 (npm ERESOLVE). Hold jest-dom below 8 until vitest moves to 5.",
+      "matchPackageNames": ["@testing-library/jest-dom"],
+      "allowedVersions": "<8"
+    },
+    {
       "description": "Runtime version in .nvmrc is a deliberate choice; Node bumps are always a reviewed pull request (approve to merge), never a direct push.",
       "matchManagers": ["nvm"],
       "automerge": true,

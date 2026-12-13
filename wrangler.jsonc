@@ -29,14 +29,12 @@
         "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAAMemH6eVDm6PU0F",
       },
     },
-    "preview": {
-      "name": "powell-place-preview",
-      "workers_dev": true,
-      "routes": [],
-      "vars": {
-        "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAAMemH6eVDm6PU0F",
-      },
-    },
   },
+  // Production is served only from the custom domain. Preview URLs are what Workers Builds
+  // gives each non-main branch: an uploaded (never deployed) version at its own URL, which the
+  // Worker's Cloudflare Access policy puts behind a login. A separate `env` cannot do this:
+  // Workers Builds forces the connected Worker's name (WRANGLER_CI_OVERRIDE_NAME), so a
+  // `--env preview` deploy lands on the production Worker.
   "workers_dev": false,
+  "preview_urls": true,
 }
