@@ -3,8 +3,11 @@ name: Check
 on:
   pull_request:
   push:
+    # Renovate pushes minor and patch updates straight to main after this check passes on its branch,
+    # so the check must also run on renovate/** pushes: a bare branch has no pull request to trigger it.
     branches:
       - main
+      - 'renovate/**'
 
 jobs:
   check:
