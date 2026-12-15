@@ -61,6 +61,12 @@
       "allowedVersions": "<8"
     },
     {
+      "description": "Blocked upstream (npm ERESOLVE): eslint 10 needs eslint-plugin-import and eslint-config-next to allow it; typescript 7 needs @typescript-eslint/* to allow it. Leave these PRs open and rebase them whenever main moves, so CI re-runs once the blockers' own updates merge to main.",
+      "matchPackageNames": ["eslint", "typescript"],
+      "matchUpdateTypes": ["major"],
+      "rebaseWhen": "behind-base-branch"
+    },
+    {
       "description": "Runtime version in .nvmrc is a deliberate choice; Node bumps are always a reviewed pull request (approve to merge), never a direct push.",
       "matchManagers": ["nvm"],
       "automerge": true,
