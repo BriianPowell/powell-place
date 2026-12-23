@@ -1,6 +1,10 @@
 /**
- * Win95 desktop theme tokens — import in any self-hosted app:
- *   @import "@/theme/desktop.css";
+ * Tokens that belong to this site's desktop, on top of the shared Windows 98 palette.
+ *
+ * The chrome and content colours, the font stack and the small spacing steps come from
+ * @briianpowell/win98-theme (imported in globals.css). Anything defined here is either specific to
+ * this site (desktop, taskbar, content washes) or a deliberate override of a package value: the
+ * package's own rules sit in a CSS layer, so these unlayered declarations win.
  */
 :root {
   /* Desktop (outside the window) */
@@ -8,44 +12,23 @@
   --desktop-wallpaper-filter: none;
   --desktop-wallpaper-overlay: transparent;
   --taskbar-height: 38px;
+
+  /* Overrides: this site's scrollbars and spacing are larger than the package's. */
   --scrollbar-size: 25px;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
 
-  /* Win95 chrome */
-  --chrome-face: #c0c0c0;
-  --chrome-highlight: #ffffff;
-  --chrome-shadow: #808080;
-  --chrome-dark: #000000;
-  --chrome-title-start: #000080;
-  --chrome-title-end: #1084d0;
-  --chrome-title-text: #ffffff;
-
-  /* Page content (muted, like Nightwave Plaza interior) */
-  --content-face: #c0c0c0;
-  --content-panel: #ffffff;
-  --content-text: #000000;
-  --content-muted: #404040;
-  --content-link: #000080;
-  --content-link-hover: #0000ee;
+  /* Page content */
   --content-card: #f8f8f8;
   --content-wash-blue: rgba(0, 0, 128, 0.08);
   --content-wash-teal: rgba(0, 128, 128, 0.1);
   --content-wash-gold: rgba(128, 96, 0, 0.12);
 
-  /* Subtle accents (sparingly — title bar, links) */
-  --accent-violet: #6b4c9a;
-
-  /* Typography — Windows 95 UI Kit font with system fallbacks */
-  --font-win95:
-    'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+  /* Typography: every role uses the Windows 95 font stack from the package. */
   --font-ui: var(--font-win95);
   --font-body: var(--font-win95);
   --font-display: var(--font-win95);
-
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -54,7 +37,6 @@
     --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
     --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
 
-    --content-panel: #bdbab2;
     --content-card: #afaca4;
   }
 }

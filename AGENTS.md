@@ -68,7 +68,10 @@ changing dependencies or deployment config, also run
 - `src/data/` - shared site content and wallpaper metadata.
 - `src/lib/` - routing, SEO, address/contact helpers, icons, blog utilities,
   and contact providers.
-- `src/theme/` - shared Win98/desktop CSS tokens and controls.
+- `src/theme/` - this site's own tokens (`desktop.css`: desktop, taskbar, content washes, spacing
+  and scrollbar-size overrides) and `.win98*` control classes. The shared palette, font stack and
+  scrollbar come from `@briianpowell/win98-theme` (a git dependency pinned to a tag; imported in
+  `globals.css`). A palette change belongs in that repo, not here.
 - `public/icons/` and `public/wallpapers/` - static desktop/browser assets.
 - `scripts/generate-blog-manifest.mjs` - Markdown-to-manifest generator used by
   dev/build/check.
@@ -82,7 +85,7 @@ changing dependencies or deployment config, also run
   decorative images should stay `alt=""`/`aria-hidden` when appropriate.
 - Preserve the Win98 visual language: gray chrome, beveled controls,
   pixel-aligned icons, compact spacing, and CSS variables from
-  `src/theme/desktop.css`.
+  `src/theme/desktop.css` or the package's `tokens.css`.
 - Add icon paths through `src/lib/icons.ts` and wallpaper assets through
   `src/data/wallpapers.ts`; avoid scattering literal asset paths.
 - Treat `src/content/blog/manifest.ts` as generated. Edit Markdown posts, then

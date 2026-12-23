@@ -82,7 +82,7 @@ structured data. Social previews use a generated Open Graph image at
 
 ## Reusing the theme
 
-Import `src/theme/desktop.css` for design tokens (`--chrome-face`, `--font-win95`, etc.) in other self-hosted apps.
+The shared palette, font stack and scrollbar live in [win98-theme](https://github.com/BriianPowell/win98-theme); other apps install that package (see its README). `src/theme/desktop.css` only holds this site's own tokens.
 
 ## Structure
 
@@ -90,7 +90,7 @@ Import `src/theme/desktop.css` for design tokens (`--chrome-face`, `--font-win95
 | ------------------------- | ------------------------------------------------------------- |
 | `src/data/site.ts`        | Site copy, resume data, links, service icons, tab routes      |
 | `src/data/wallpapers.ts`  | Desktop wallpaper manifest                                    |
-| `src/theme/desktop.css`   | Design tokens (Win95 chrome, spacing)                         |
+| `src/theme/desktop.css`   | Site-specific tokens (desktop, taskbar) and overrides         |
 | `src/lib/`                | Routing, SEO, address, contact map, clock, icons              |
 | `src/components/browser/` | Browser window, toolbar, tabs, status bar, custom scroll area |
 | `src/components/desktop/` | Taskbar, profile panel, desktop state, wallpaper loader       |
