@@ -70,7 +70,9 @@ changing dependencies or deployment config, also run
   and contact providers.
 - `src/theme/` - this site's own tokens (`desktop.css`: desktop, taskbar, content washes, spacing
   and scrollbar-size overrides). The shared palette, font stack, scrollbar and the `.win98-button`,
-  `.win98-inset`, `.win98-inset-chrome`, `.win98-raised` and `.win98-sr-only` classes come from
+  `.win98-inset`, `.win98-inset-chrome`, `.win98-raised` and `.win98-sr-only` classes, and the window chrome classes
+  (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`, `.win98-tabs`, `.win98-statusbar`,
+  `.win98-taskbar`; the component modules `composes` them), come from
   `@briianpowell/win98-theme` (an npm dependency; imported in `globals.css`). A palette or bevel
   change belongs in that repo, not here.
 - `public/icons/` and `public/wallpapers/` - static desktop/browser assets.

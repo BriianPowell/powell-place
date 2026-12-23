@@ -1,6 +1,7 @@
 @import '@briianpowell/win98-theme/tokens.css';
 @import '@briianpowell/win98-theme/scrollbar.css';
 @import '@briianpowell/win98-theme/classes.css';
+@import '@briianpowell/win98-theme/window.css';
 @import '../theme/desktop.css';
 
 @font-face {
