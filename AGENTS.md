@@ -70,7 +70,7 @@ changing dependencies or deployment config, also run
   and contact providers.
 - `src/theme/` - this site's own tokens (`desktop.css`: desktop, taskbar, content washes, spacing
   and scrollbar-size overrides) and `.win98*` control classes. The shared palette, font stack and
-  scrollbar come from `@briianpowell/win98-theme` (a git dependency pinned to a tag; imported in
+  scrollbar come from `@briianpowell/win98-theme` (an npm dependency; imported in
   `globals.css`). A palette change belongs in that repo, not here.
 - `public/icons/` and `public/wallpapers/` - static desktop/browser assets.
 - `scripts/generate-blog-manifest.mjs` - Markdown-to-manifest generator used by
