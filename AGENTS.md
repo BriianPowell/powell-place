@@ -69,9 +69,10 @@ changing dependencies or deployment config, also run
 - `src/lib/` - routing, SEO, address/contact helpers, icons, blog utilities,
   and contact providers.
 - `src/theme/` - this site's own tokens (`desktop.css`: desktop, taskbar, content washes, spacing
-  and scrollbar-size overrides) and `.win98*` control classes. The shared palette, font stack and
-  scrollbar come from `@briianpowell/win98-theme` (an npm dependency; imported in
-  `globals.css`). A palette change belongs in that repo, not here.
+  and scrollbar-size overrides). The shared palette, font stack, scrollbar and the `.win98-button`,
+  `.win98-inset`, `.win98-inset-chrome`, `.win98-raised` and `.win98-sr-only` classes come from
+  `@briianpowell/win98-theme` (an npm dependency; imported in `globals.css`). A palette or bevel
+  change belongs in that repo, not here.
 - `public/icons/` and `public/wallpapers/` - static desktop/browser assets.
 - `scripts/generate-blog-manifest.mjs` - Markdown-to-manifest generator used by
   dev/build/check.

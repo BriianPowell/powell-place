@@ -9,7 +9,7 @@
 
 /* Outer raised window frame */
 .window {
-  composes: win98RaisedChromePanel from global;
+  composes: win98-raised from global;
   position: absolute;
   display: flex;
   flex-direction: column;

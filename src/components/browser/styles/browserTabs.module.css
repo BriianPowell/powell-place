@@ -100,7 +100,7 @@
 }
 
 .tabItem:hover {
-  background: #dfdfdf;
+  background: var(--chrome-face-hover);
 }
 
 .tabItemActive:hover {

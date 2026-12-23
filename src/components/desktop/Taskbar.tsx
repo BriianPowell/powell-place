@@ -23,11 +23,11 @@ export function Taskbar() {
     deactivateBrowser,
   } = useDesktop()
   const [time, setTime] = useState<string | null>(null)
-  const startButtonClassName = `${styles.startBtn} win98Button ${
-    isProfileOpen ? `${styles.startBtnPressed} win98ButtonPressed` : ''
+  const startButtonClassName = `${styles.startBtn} win98-button ${
+    isProfileOpen ? `${styles.startBtnPressed} win98-button-pressed` : ''
   }`
-  const appButtonClassName = `${styles.appBtn} win98Button ${
-    isBrowserActive ? `${styles.appBtnPressed} win98ButtonPressed` : ''
+  const appButtonClassName = `${styles.appBtn} win98-button ${
+    isBrowserActive ? `${styles.appBtnPressed} win98-button-pressed` : ''
   }`
 
   useEffect(() => {

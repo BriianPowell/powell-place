@@ -5,7 +5,7 @@
 }
 
 .hero {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   margin-bottom: 0;
   padding: var(--space-lg);
   background:
@@ -73,7 +73,7 @@
 }
 
 .serviceCard {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr;

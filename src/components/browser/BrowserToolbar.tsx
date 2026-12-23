@@ -17,7 +17,7 @@ export function BrowserToolbar({ address }: BrowserToolbarProps) {
       <div className={styles.navGroup} role="group" aria-label="Navigation">
         <button
           type="button"
-          className={`${styles.toolBtn} win98Button`}
+          className={`${styles.toolBtn} win98-button`}
           title="Back"
           aria-label="Back"
           onClick={() => router.back()}
@@ -26,7 +26,7 @@ export function BrowserToolbar({ address }: BrowserToolbarProps) {
         </button>
         <button
           type="button"
-          className={`${styles.toolBtn} win98Button`}
+          className={`${styles.toolBtn} win98-button`}
           title="Forward"
           aria-label="Forward"
           onClick={() => router.forward()}
@@ -37,7 +37,7 @@ export function BrowserToolbar({ address }: BrowserToolbarProps) {
         </button>
         <button
           type="button"
-          className={`${styles.toolBtn} win98Button`}
+          className={`${styles.toolBtn} win98-button`}
           title="Home"
           aria-label="Home"
           onClick={() => router.push(homeTabPath)}
@@ -47,7 +47,7 @@ export function BrowserToolbar({ address }: BrowserToolbarProps) {
       </div>
 
       <label className={styles.addressWrap}>
-        <span className="sr-only">Address</span>
+        <span className="win98-sr-only">Address</span>
         <input
           className={styles.addressBar}
           type="text"

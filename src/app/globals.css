@@ -1,7 +1,7 @@
 @import '@briianpowell/win98-theme/tokens.css';
 @import '@briianpowell/win98-theme/scrollbar.css';
+@import '@briianpowell/win98-theme/classes.css';
 @import '../theme/desktop.css';
-@import '../theme/win98-controls.css';
 
 @font-face {
   font-family: 'Windows 95';
@@ -113,15 +113,4 @@ ul {
 
 address {
   font-style: normal;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
 }

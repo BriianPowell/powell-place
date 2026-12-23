@@ -19,7 +19,7 @@
 }
 
 .timelineItem {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   position: relative;
   overflow: hidden;
   padding: var(--space-md) var(--space-md) var(--space-md)

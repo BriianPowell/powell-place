@@ -1,5 +1,5 @@
 .form {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -17,7 +17,7 @@
 }
 
 .input {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   flex: 1;
   min-width: 180px;
   padding: 6px 8px;
@@ -27,7 +27,7 @@
 }
 
 .textarea {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   flex: 1;
   min-width: 180px;
   min-height: 100px;
@@ -59,7 +59,7 @@
 }
 
 .turnstileWrap {
-  composes: win98InsetChromePanel from global;
+  composes: win98-inset-chrome from global;
   align-self: flex-start;
   min-height: 65px;
   padding: 4px;
@@ -74,7 +74,7 @@
 }
 
 .formMessage {
-  composes: win98InsetChromePanel from global;
+  composes: win98-inset-chrome from global;
   position: relative;
   align-self: flex-start;
   max-width: 100%;

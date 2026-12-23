@@ -46,7 +46,7 @@ export function Sidebar() {
               href={profile.url}
               target="_blank"
               rel="noreferrer"
-              className={`${styles.socialLink} win98Button`}
+              className={`${styles.socialLink} win98-button`}
             >
               {profile.network}
             </a>

@@ -30,7 +30,7 @@
     "*.{css,json,md}": "prettier --write"
   },
   "dependencies": {
-    "@briianpowell/win98-theme": "^0.2.0",
+    "@briianpowell/win98-theme": "^0.3.0",
     "@opennextjs/cloudflare": "^1.20.19",
     "gray-matter": "^4.0.3",
     "next": "^15.5.29",
