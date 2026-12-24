@@ -40,7 +40,7 @@
       "groupName": "next + opennext + wrangler",
       "matchPackageNames": [
         "next",
-        "eslint-config-next",
+        "@next/eslint-plugin-next",
         "@opennextjs/cloudflare",
         "wrangler"
       ],
@@ -61,8 +61,13 @@
       "allowedVersions": "<8"
     },
     {
-      "description": "Blocked upstream (npm ERESOLVE): eslint 10 needs eslint-plugin-import and eslint-config-next to allow it; typescript 7 needs @typescript-eslint/* to allow it. Leave these PRs open and rebase them whenever main moves, so CI re-runs once the blockers' own updates merge to main.",
-      "matchPackageNames": ["eslint", "typescript"],
+      "description": "ESLint and its core rule preset must use compatible major versions.",
+      "matchPackageNames": ["eslint", "@eslint/js"],
+      "groupName": "eslint + core rules"
+    },
+    {
+      "description": "TypeScript 7 is blocked upstream: typescript-eslint does not yet allow it. Rebase the major PR whenever main moves so CI reruns once compatible peers land.",
+      "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["major"],
       "rebaseWhen": "behind-base-branch"
     },
