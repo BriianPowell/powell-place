@@ -137,8 +137,7 @@
   padding: var(--space-sm) var(--space-md);
   background: var(--chrome-face);
   border: 2px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight)
-    var(--chrome-highlight) var(--chrome-shadow);
+  border-color: var(--bevel-sunken-border);
 }
 
 .markdownArticle code {
@@ -152,8 +151,7 @@
   padding: var(--space-md);
   background: var(--chrome-face);
   border: 2px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight)
-    var(--chrome-highlight) var(--chrome-shadow);
+  border-color: var(--bevel-sunken-border);
 }
 
 .markdownArticle pre code {
