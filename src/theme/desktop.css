@@ -7,11 +7,9 @@
  * package's own rules sit in a CSS layer, so these unlayered declarations win.
  */
 :root {
-  /* Desktop (outside the window) */
-  --desktop-bg: #008080;
+  /* Desktop (outside the window); --desktop-bg and --taskbar-height come from the package */
   --desktop-wallpaper-filter: none;
   --desktop-wallpaper-overlay: transparent;
-  --taskbar-height: 38px;
 
   /* Overrides: this site's scrollbars and spacing are larger than the package's. */
   --scrollbar-size: 25px;
@@ -38,7 +36,6 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --desktop-bg: #06191f;
     --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
     --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
 

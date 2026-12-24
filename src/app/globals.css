@@ -70,15 +70,6 @@ html.desktop-wallpaper-loading body > :not(script):not(style) {
   background-size: cover;
 }
 
-a {
-  color: var(--content-link);
-  text-decoration: underline;
-}
-
-a:hover {
-  color: var(--content-link-hover);
-}
-
 h1,
 h2,
 h3,
@@ -86,7 +77,6 @@ h4 {
   font-family: var(--font-display);
   font-weight: 700;
   margin: 0 0 var(--space-md);
-  color: var(--content-text);
 }
 
 h2 {
@@ -103,7 +93,6 @@ h4 {
 
 p {
   margin: 0 0 var(--space-md);
-  color: var(--content-text);
 }
 
 ul {
