@@ -1,16 +1,11 @@
-import { dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { FlatCompat } from '@eslint/eslintrc'
 import js from '@eslint/js'
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTypeScript from 'eslint-config-next/typescript'
+import prettier from 'eslint-config-prettier/flat'
+import importPlugin from 'eslint-plugin-import'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-})
+const { recommended: importRecommended, typescript: importTypeScript } =
+  importPlugin.flatConfigs
 
 const eslintConfig = [
   {
@@ -26,12 +21,18 @@ const eslintConfig = [
       'next-env.d.ts',
     ],
   },
-  ...compat.config({
-    root: true,
-    parser: '@typescript-eslint/parser',
-    parserOptions: {
-      ecmaVersion: 2022,
-    },
+  ...nextVitals,
+  js.configs.recommended,
+  ...nextTypeScript,
+  {
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
+    // Next already registers the import plugin; reuse only the rules and settings.
+    rules: { ...importRecommended.rules, ...importTypeScript.rules },
+    settings: importTypeScript.settings,
+  },
+  prettier,
+  {
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     settings: {
       'import/resolver': {
         typescript: {
@@ -39,18 +40,6 @@ const eslintConfig = [
         },
       },
     },
-    extends: [
-      'next/core-web-vitals',
-      'next/typescript',
-      'eslint:recommended',
-      'plugin:@typescript-eslint/recommended',
-      'plugin:import/recommended',
-      'plugin:import/errors',
-      'plugin:import/warnings',
-      'plugin:import/typescript',
-      'prettier',
-    ],
-    plugins: ['@typescript-eslint'],
     rules: {
       'no-console': 'warn',
       'prefer-template': 'error',
@@ -108,7 +97,7 @@ const eslintConfig = [
         },
       ],
     },
-  }),
+  },
 ]
 
 export default eslintConfig

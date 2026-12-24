@@ -89,6 +89,7 @@ export function useContactDraft() {
   const [draft, setDraft] = useState<ContactDraft>(emptyContactDraft)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the browser-only draft after hydration.
     setDraft(readContactDraft())
   }, [])
 

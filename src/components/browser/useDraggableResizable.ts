@@ -48,6 +48,7 @@ export function useDraggableResizable() {
   }, [])
 
   useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Measure the desktop after mount and center the window before it paints.
     setRect(centeredRect(getBounds()))
     setIsPositionReady(true)
   }, [getBounds])
