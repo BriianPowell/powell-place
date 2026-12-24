@@ -1,11 +1,13 @@
+import react from '@eslint-react/eslint-plugin'
 import js from '@eslint/js'
-import nextVitals from 'eslint-config-next/core-web-vitals'
-import nextTypeScript from 'eslint-config-next/typescript'
+import next from '@next/eslint-plugin-next'
 import prettier from 'eslint-config-prettier/flat'
-import importPlugin from 'eslint-plugin-import'
-
-const { recommended: importRecommended, typescript: importTypeScript } =
-  importPlugin.flatConfigs
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import importPlugin from 'eslint-plugin-import-x'
+import jsxA11y from 'eslint-plugin-jsx-a11y-x'
+import reactHooks from 'eslint-plugin-react-hooks'
+import globals from 'globals'
+import tseslint from 'typescript-eslint'
 
 const eslintConfig = [
   {
@@ -15,30 +17,57 @@ const eslintConfig = [
       '.open-next',
       '.wrangler',
       'out',
+      'build',
       '.eslintrc.js',
       '.prettierrc.js',
       'next.config.ts',
       'next-env.d.ts',
     ],
   },
-  ...nextVitals,
   js.configs.recommended,
-  ...nextTypeScript,
+  ...tseslint.configs.recommended,
+  next.configs['core-web-vitals'],
+  reactHooks.configs.flat.recommended,
+  importPlugin.flatConfigs.recommended,
+  importPlugin.flatConfigs.typescript,
   {
     files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
-    // Next already registers the import plugin; reuse only the rules and settings.
-    rules: { ...importRecommended.rules, ...importTypeScript.rules },
-    settings: importTypeScript.settings,
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+    plugins: { '@eslint-react': react, 'jsx-a11y': jsxA11y },
+    rules: {
+      // Match the corresponding Next preset checks without enabling a second
+      // set of React Hooks diagnostics or unrelated React style rules.
+      '@eslint-react/dom-no-dangerously-set-innerhtml-with-children': 'error',
+      '@eslint-react/dom-no-find-dom-node': 'error',
+      '@eslint-react/dom-no-render-return-value': 'error',
+      '@eslint-react/jsx-no-children-prop': 'error',
+      '@eslint-react/jsx-no-comment-textnodes': 'error',
+      '@eslint-react/no-direct-mutation-state': 'error',
+      '@eslint-react/no-missing-component-display-name': 'error',
+      '@eslint-react/no-missing-key': 'error',
+      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/no-unused-expressions': 'warn',
+      'import-x/no-anonymous-default-export': 'warn',
+      'jsx-a11y/alt-text': ['warn', { elements: ['img'], img: ['Image'] }],
+      'jsx-a11y/aria-props': 'warn',
+      'jsx-a11y/aria-proptypes': 'warn',
+      'jsx-a11y/aria-unsupported-elements': 'warn',
+      'jsx-a11y/role-has-required-aria-props': 'warn',
+      'jsx-a11y/role-supports-aria-props': 'warn',
+    },
   },
   prettier,
   {
     files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     settings: {
-      'import/resolver': {
-        typescript: {
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
           project: './tsconfig.json',
-        },
-      },
+        }),
+      ],
     },
     rules: {
       'no-console': 'warn',
@@ -52,7 +81,7 @@ const eslintConfig = [
           ignoreDeclarationSort: true,
         },
       ],
-      'import/order': [
+      'import-x/order': [
         'error',
         {
           groups: [
