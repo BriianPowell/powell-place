@@ -43,6 +43,8 @@
 }
 
 .sectionHeader {
+  display: grid;
+  gap: var(--space-xs);
   margin-bottom: var(--space-md);
   padding: var(--space-sm) 0 var(--space-md);
   border-bottom: 1px solid var(--chrome-shadow);
@@ -56,11 +58,9 @@
 
 .sectionHeader p {
   max-width: 64ch;
-  margin-left: auto;
   color: var(--content-muted);
   font-size: 0.75rem;
   line-height: 1.3;
-  text-align: right;
 }
 
 .serviceGrid {
@@ -116,12 +116,4 @@
   color: var(--content-muted);
   margin-bottom: 0;
   line-height: 1.3;
-}
-
-@media (max-width: 720px) {
-  .sectionHeader p {
-    max-width: none;
-    margin-left: 0;
-    text-align: left;
-  }
 }
