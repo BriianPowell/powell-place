@@ -102,7 +102,7 @@ export function BrowserShell({ children }: BrowserShellProps) {
           <div className={styles.windowControls}>
             <button
               type="button"
-              className={`${styles.winBtn} ${styles.winBtnMinimize} win98Button`}
+              className={`${styles.winBtn} ${styles.winBtnMinimize} win98-button`}
               aria-label="Minimize to taskbar"
               title="Minimize"
               onPointerDown={stopTitleBarClick}
@@ -115,7 +115,7 @@ export function BrowserShell({ children }: BrowserShellProps) {
             </button>
             <button
               type="button"
-              className={`${styles.winBtn} ${styles.winBtnMaximize} win98Button`}
+              className={`${styles.winBtn} ${styles.winBtnMaximize} win98-button`}
               aria-label={
                 isMaximized
                   ? 'Restore browser window'

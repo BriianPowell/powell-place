@@ -96,7 +96,7 @@ export function ErrorPage({
               <li key={action.label}>
                 {action.type === 'reset' ? (
                   <button
-                    className={`${errorStyles.link} win98Button`}
+                    className={`${errorStyles.link} win98-button`}
                     onClick={reset}
                     type="button"
                   >
@@ -104,7 +104,7 @@ export function ErrorPage({
                   </button>
                 ) : (
                   <Link
-                    className={`${errorStyles.link} win98Button`}
+                    className={`${errorStyles.link} win98-button`}
                     href={action.href}
                   >
                     {action.label}

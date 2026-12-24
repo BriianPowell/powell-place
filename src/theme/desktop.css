@@ -7,11 +7,9 @@
  * package's own rules sit in a CSS layer, so these unlayered declarations win.
  */
 :root {
-  /* Desktop (outside the window) */
-  --desktop-bg: #008080;
+  /* Desktop (outside the window); --desktop-bg and --taskbar-height come from the package */
   --desktop-wallpaper-filter: none;
   --desktop-wallpaper-overlay: transparent;
-  --taskbar-height: 38px;
 
   /* Overrides: this site's scrollbars and spacing are larger than the package's. */
   --scrollbar-size: 25px;
@@ -25,6 +23,11 @@
   --content-wash-teal: rgba(0, 128, 128, 0.1);
   --content-wash-gold: rgba(128, 96, 0, 0.12);
 
+  /* The Windows 95 font has one weight: keep the plain 700 (the browser's synthetic bold) instead of
+     the package's doubled-glyph bold, which its title bar and taskbar classes would otherwise use. */
+  --font-weight-bold: 700;
+  --bold-shadow: none;
+
   /* Typography: every role uses the Windows 95 font stack from the package. */
   --font-ui: var(--font-win95);
   --font-body: var(--font-win95);
@@ -33,7 +36,6 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --desktop-bg: #06191f;
     --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
     --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
 

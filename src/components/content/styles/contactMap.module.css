@@ -1,5 +1,5 @@
 .mapHost {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   position: relative;
   width: 100%;
   height: 240px;

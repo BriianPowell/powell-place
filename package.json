@@ -30,7 +30,7 @@
     "*.{css,json,md}": "prettier --write"
   },
   "dependencies": {
-    "@briianpowell/win98-theme": "git+https://github.com/BriianPowell/win98-theme.git#v0.1.0",
+    "@briianpowell/win98-theme": "^0.8.0",
     "@opennextjs/cloudflare": "^1.20.19",
     "gray-matter": "^4.0.3",
     "next": "^16.0.0",
@@ -62,10 +62,10 @@
     "eslint-plugin-import": "2.32.0",
     "husky": "9.1.7",
     "jsdom": "31.3.0",
-    "lint-staged": "17.7.0",
+    "lint-staged": "17.7.1",
     "prettier": "3.10.3",
     "typescript": "5.9.3",
     "vitest": "5.1.2",
-    "wrangler": "4.176.0"
+    "wrangler": "4.176.1"
   }
 }

@@ -147,7 +147,7 @@ export function ContactForm() {
       />
       <button
         type="submit"
-        className={`${styles.submitBtn} win98Button`}
+        className={`${styles.submitBtn} win98-button`}
         disabled={isLocked || !turnstileToken}
       >
         {state === 'submitting'

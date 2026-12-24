@@ -30,7 +30,7 @@
 }
 
 .scrollButton {
-  composes: win98Button from global;
+  composes: win98-button from global;
   position: relative;
   width: var(--scrollbar-size);
   height: var(--scrollbar-size);
@@ -85,7 +85,7 @@
 }
 
 .thumb {
-  composes: win98Button from global;
+  composes: win98-button from global;
   position: absolute;
   left: 0;
   right: 0;

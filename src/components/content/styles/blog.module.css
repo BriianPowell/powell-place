@@ -8,7 +8,7 @@
 }
 
 .blogCard {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   position: relative;
   overflow: hidden;
   padding: var(--space-md) var(--space-md) var(--space-md)
@@ -80,7 +80,7 @@
 }
 
 .blogHeader {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   position: relative;
   overflow: hidden;
   margin-bottom: var(--space-lg);
@@ -99,7 +99,7 @@
 }
 
 .markdownArticle {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   padding: var(--space-lg);
   background:
     linear-gradient(90deg, var(--content-wash-gold), transparent 45%),
@@ -137,8 +137,7 @@
   padding: var(--space-sm) var(--space-md);
   background: var(--chrome-face);
   border: 2px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight)
-    var(--chrome-highlight) var(--chrome-shadow);
+  border-color: var(--bevel-sunken-border);
 }
 
 .markdownArticle code {
@@ -152,8 +151,7 @@
   padding: var(--space-md);
   background: var(--chrome-face);
   border: 2px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight)
-    var(--chrome-highlight) var(--chrome-shadow);
+  border-color: var(--bevel-sunken-border);
 }
 
 .markdownArticle pre code {

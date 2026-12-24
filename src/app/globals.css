@@ -1,7 +1,8 @@
 @import '@briianpowell/win98-theme/tokens.css';
 @import '@briianpowell/win98-theme/scrollbar.css';
+@import '@briianpowell/win98-theme/classes.css';
+@import '@briianpowell/win98-theme/window.css';
 @import '../theme/desktop.css';
-@import '../theme/win98-controls.css';
 
 @font-face {
   font-family: 'Windows 95';
@@ -69,15 +70,6 @@ html.desktop-wallpaper-loading body > :not(script):not(style) {
   background-size: cover;
 }
 
-a {
-  color: var(--content-link);
-  text-decoration: underline;
-}
-
-a:hover {
-  color: var(--content-link-hover);
-}
-
 h1,
 h2,
 h3,
@@ -85,7 +77,6 @@ h4 {
   font-family: var(--font-display);
   font-weight: 700;
   margin: 0 0 var(--space-md);
-  color: var(--content-text);
 }
 
 h2 {
@@ -102,7 +93,6 @@ h4 {
 
 p {
   margin: 0 0 var(--space-md);
-  color: var(--content-text);
 }
 
 ul {
@@ -113,15 +103,4 @@ ul {
 
 address {
   font-style: normal;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
 }

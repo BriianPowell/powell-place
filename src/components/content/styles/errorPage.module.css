@@ -1,5 +1,5 @@
 .panel {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   max-width: 760px;
   margin: 0 auto;
   padding: calc(var(--space-xl) + var(--space-sm)) var(--space-xl)
@@ -86,7 +86,7 @@
 }
 
 .statusBox {
-  composes: win98InsetPanel from global;
+  composes: win98-inset from global;
   display: flex;
   align-items: center;
   gap: var(--space-sm);

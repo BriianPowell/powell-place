@@ -1,4 +1,5 @@
 .taskbar {
+  composes: win98-taskbar from global;
   --taskbar-btn-width: 12.5rem;
   --taskbar-start-width: 92px;
   --taskbar-btn-height: 32px;
@@ -9,16 +10,6 @@
   bottom: 0;
   z-index: 20;
   height: var(--taskbar-height);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 4px;
-  background: var(--chrome-face);
-  border-top: 1px solid var(--chrome-highlight);
-  box-shadow: inset 0 1px 0 var(--chrome-highlight);
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  color: var(--content-text);
 }
 
 .taskbarStart {
@@ -26,28 +17,20 @@
 }
 
 .taskbarSeparator {
-  flex: 0 0 3px;
-  align-self: stretch;
-  margin: 2px 0;
-  border-left: 1px solid var(--chrome-highlight);
-  border-right: 1px solid var(--chrome-shadow);
+  composes: win98-taskbar-separator from global;
 }
 
 .startBtn {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  composes: win98-taskbar-button from global;
   gap: 5px;
-  box-sizing: border-box;
   width: var(--taskbar-start-width);
   min-width: var(--taskbar-start-width);
-  height: var(--taskbar-btn-height);
   padding: 4px 15px 4px 7px;
 }
 
 .startBtnPressed {
   padding: 5px 14px 3px 8px;
-  background: #b8b8b8;
+  background: var(--chrome-face-pressed);
 }
 
 .startIconImg {
@@ -64,12 +47,7 @@
 }
 
 .startLabel {
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  font-weight: 700;
   line-height: var(--taskbar-text-height);
-  color: var(--content-text);
-  white-space: nowrap;
 }
 
 .taskbarApps {
@@ -82,43 +60,16 @@
 }
 
 .appBtn {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  composes: win98-taskbar-button from global;
   gap: 10px;
-  box-sizing: border-box;
   width: auto;
-  height: 32px;
   padding: 4px 24px 4px 11px;
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  font-weight: 700;
   line-height: var(--taskbar-text-height);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .appBtnPressed {
+  composes: win98-taskbar-button-pressed from global;
   padding: 5px 23px 3px 12px;
-  background:
-    linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.45) 25%,
-      transparent 25% 75%,
-      rgba(255, 255, 255, 0.45) 75%
-    ),
-    linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.45) 25%,
-      transparent 25% 75%,
-      rgba(255, 255, 255, 0.45) 75%
-    ),
-    #b8b8b8;
-  background-position:
-    0 0,
-    1px 1px;
-  background-size: 2px 2px;
 }
 
 .appIconImg {
@@ -131,16 +82,7 @@
 }
 
 .tray {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  height: 32px;
-  padding: 3px 11px 3px 9px;
-  border: 1px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight)
-    var(--chrome-highlight) var(--chrome-shadow);
-  background: var(--chrome-face);
+  composes: win98-taskbar-tray from global;
 }
 
 .trayIconImg {
