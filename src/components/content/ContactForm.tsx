@@ -37,6 +37,7 @@ export function ContactForm() {
 
   useEffect(() => {
     if (hasSentContactMessage()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the browser-only sent flag after hydration.
       setState('success')
     }
   }, [])
