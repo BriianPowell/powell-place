@@ -4,32 +4,6 @@ type IconProps = {
   className?: string
 }
 
-/** Title bar — underscore bar flush to bottom (Win9x minimize). */
-export function IconWinMinimize({ className }: IconProps) {
-  return (
-    <img
-      className={className}
-      src={icons.browser.minimize}
-      alt=""
-      aria-hidden
-      draggable={false}
-    />
-  )
-}
-
-/** Title bar — hollow square (Win9x maximize). */
-export function IconWinMaximize({ className }: IconProps) {
-  return (
-    <img
-      className={className}
-      src={icons.browser.maximize}
-      alt=""
-      aria-hidden
-      draggable={false}
-    />
-  )
-}
-
 /** IE-style Back (green arrow). */
 export function IconBack({ className }: IconProps) {
   return (

@@ -17,33 +17,34 @@
   overflow: hidden;
 }
 
-/* Left rail — like Nightwave “Second Edition” strip */
+/* Keep the portfolio's wider, centered Nightwave-style banner. */
 .spine {
-  flex-shrink: 0;
-  width: 32px;
-  display: flex;
+  composes: win98-start-menu-banner from global;
+  inline-size: 32px;
   align-items: center;
-  justify-content: center;
-  background: linear-gradient(
-    180deg,
-    var(--chrome-title-start) 0%,
-    #1a5fad 50%,
-    var(--chrome-title-end) 100%
-  );
-  border-right: 1px solid var(--chrome-dark);
+  padding: 0;
+  font: inherit;
 }
 
 .spineLabel {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--chrome-title-text);
-  white-space: nowrap;
   user-select: none;
   padding: 8px 0;
+}
+
+@media (forced-colors: none) {
+  .spine {
+    background: linear-gradient(
+      180deg,
+      var(--chrome-title-start) 0%,
+      var(--chrome-title-mid) 50%,
+      var(--chrome-title-end) 100%
+    );
+    border-right: 1px solid var(--chrome-dark);
+  }
 }
 
 .menuBody {

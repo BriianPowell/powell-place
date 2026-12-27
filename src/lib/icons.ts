@@ -4,8 +4,6 @@ export const icons = {
   html: '/icons/html.png',
   avatar: '/icons/avatar1_win98.png',
   browser: {
-    minimize: '/icons/minimize.svg',
-    maximize: '/icons/maximize.svg',
     back: '/icons/arrow_left.png',
     forward: '/icons/arrow_right.png',
     home: '/icons/home.png',

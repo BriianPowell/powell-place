@@ -51,25 +51,6 @@
   composes: win98-titlebar-button from global;
 }
 
-.winBtnIcon {
-  display: block;
-  flex-shrink: 0;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  pointer-events: none;
-}
-
-.winBtnMinimize .winBtnIcon {
-  width: 15px;
-  height: 3px;
-  transform: translateY(5px);
-}
-
-.winBtnMaximize .winBtnIcon {
-  width: 12px;
-  height: 12px;
-}
-
 .contentShell {
   composes: win98-window-body from global;
 }
