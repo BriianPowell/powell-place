@@ -1,10 +1,25 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import {
+  type DesktopWallpaperPath,
   desktopWallpapers,
+  isDesktopWallpaper,
   WALLPAPER_REVEAL_TIMEOUT_MS,
 } from '@/data/wallpapers'
+import { DisplayProperties } from './DisplayProperties'
+
+const WALLPAPER_STORAGE_KEY = 'desktop-wallpaper'
+
+function readWallpaperPreference(): DesktopWallpaperPath | null {
+  try {
+    const saved = window.localStorage.getItem(WALLPAPER_STORAGE_KEY)
+    return saved && isDesktopWallpaper(saved) ? saved : null
+  } catch {
+    // Storage may be unavailable, including during server rendering.
+    return null
+  }
+}
 
 function chooseWallpaperIndex() {
   const randomValue =
@@ -15,11 +30,23 @@ function chooseWallpaperIndex() {
   return Math.floor(randomValue * desktopWallpapers.length)
 }
 
-export function DesktopWallpaper() {
+export function DesktopWallpaper({
+  isPropertiesOpen,
+  onCloseProperties,
+}: {
+  isPropertiesOpen: boolean
+  onCloseProperties: () => void
+}) {
+  const [preference, setPreference] = useState(readWallpaperPreference)
+  const [activeWallpaper, setActiveWallpaper] =
+    useState<DesktopWallpaperPath | null>(null)
+
   useEffect(() => {
     const root = document.documentElement
     const preloadLink = document.createElement('link')
-    let currentIndex = chooseWallpaperIndex()
+    let currentIndex = preference
+      ? desktopWallpapers.indexOf(preference)
+      : chooseWallpaperIndex()
     let attempts = 0
 
     const revealDesktop = () => {
@@ -30,7 +57,6 @@ export function DesktopWallpaper() {
       WALLPAPER_REVEAL_TIMEOUT_MS
     )
 
-    root.classList.add('desktop-wallpaper-loading')
     preloadLink.rel = 'preload'
     preloadLink.as = 'image'
     preloadLink.dataset.desktopWallpaper = 'true'
@@ -42,6 +68,7 @@ export function DesktopWallpaper() {
       window.clearTimeout(revealFallback)
       root.style.setProperty('--desktop-wallpaper', `url("${wallpaper}")`)
       root.classList.add('has-desktop-wallpaper')
+      setActiveWallpaper(wallpaper)
       revealDesktop()
     }
 
@@ -68,11 +95,35 @@ export function DesktopWallpaper() {
       preloadLink.onload = null
       preloadLink.onerror = null
       preloadLink.remove()
+    }
+  }, [preference])
+
+  useEffect(() => {
+    const root = document.documentElement
+    return () => {
       root.classList.remove('has-desktop-wallpaper')
       root.classList.remove('desktop-wallpaper-loading')
       root.style.removeProperty('--desktop-wallpaper')
     }
   }, [])
 
-  return null
+  function applyWallpaper(wallpaper: DesktopWallpaperPath | null) {
+    setPreference(wallpaper)
+    try {
+      if (wallpaper)
+        window.localStorage.setItem(WALLPAPER_STORAGE_KEY, wallpaper)
+      else window.localStorage.removeItem(WALLPAPER_STORAGE_KEY)
+    } catch {
+      // The change still applies to this page when storage is disabled.
+    }
+  }
+
+  return isPropertiesOpen ? (
+    <DisplayProperties
+      preference={preference}
+      activeWallpaper={activeWallpaper}
+      onApply={applyWallpaper}
+      onClose={onCloseProperties}
+    />
+  ) : null
 }

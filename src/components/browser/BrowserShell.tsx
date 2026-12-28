@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { MouseEvent, PointerEvent, ReactNode } from 'react'
 import { useDesktop } from '@/components/desktop/DesktopContext'
+import { DisplayPropertiesShortcut } from '@/components/desktop/DisplayPropertiesShortcut'
 import { EarthIcon } from '@/components/EarthIcon'
 import { site, tabs } from '@/data/site'
 import { getAddressForPath } from '@/lib/address'
@@ -66,6 +67,7 @@ export function BrowserShell({ children }: BrowserShellProps) {
         }
       }}
     >
+      <DisplayPropertiesShortcut />
       <div
         id="portfolio-browser-window"
         className={`${styles.window} ${isBrowserMinimized ? styles.windowMinimized : ''}`}

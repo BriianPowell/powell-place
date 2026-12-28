@@ -1,0 +1,84 @@
+.shortcut {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 6px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 84px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--chrome-title-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.shortcut:focus-visible {
+  /* Keep the focused shortcut visible even if the browser window covers it. */
+  z-index: 1;
+  outline: 1px dotted currentColor;
+  background: var(--chrome-title-start);
+}
+
+.shortcutLabel {
+  padding: 1px 3px;
+  background: var(--chrome-title-start);
+  line-height: 1.2;
+}
+
+.shortcutIcon {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.dialog {
+  width: min(390px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+}
+
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.body {
+  overflow: auto;
+}
+
+.monitor {
+  width: min(184px, 100%);
+  margin: 0 auto 12px;
+}
+
+.monitorFrame {
+  padding: 10px;
+}
+
+.monitorScreen {
+  aspect-ratio: 4 / 3;
+  background-color: var(--desktop-bg);
+  background-position: center;
+  background-size: cover;
+}
+
+.monitorStand {
+  width: 75%;
+  height: 8px;
+  margin-inline: auto;
+}
+
+.wallpaperLabel {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.wallpaperList {
+  width: 100%;
+  padding: 2px;
+  color: var(--content-text);
+  font: inherit;
+}
