@@ -47,10 +47,10 @@ function showProperties(onClose = vi.fn()) {
   return { view, dialog, list }
 }
 
-function finishLoading() {
+function finishLoading(outcome: 'load' | 'error' = 'load') {
   const link = document.head.querySelector('link[data-desktop-wallpaper]')
   if (!link) throw new Error('Expected a wallpaper preload')
-  fireEvent.load(link)
+  fireEvent[outcome](link)
 }
 
 function wallpaperStyle() {
@@ -62,26 +62,52 @@ describe('Display Properties', () => {
     const { view, dialog, list } = showProperties()
     finishLoading()
     const original = wallpaperStyle()
+    const choice = original.includes(desktopWallpapers[1])
+      ? desktopWallpapers[0]
+      : desktopWallpapers[1]
     const apply = dialog.getByRole('button', { name: 'Apply' })
     expect(list).toHaveValue('')
     expect(apply).toBeDisabled()
 
-    fireEvent.change(list, { target: { value: desktopWallpapers[1] } })
+    fireEvent.change(list, { target: { value: choice } })
     expect(wallpaperStyle()).toBe(original)
     expect(window.localStorage.getItem(storageKey)).toBeNull()
 
     fireEvent.click(apply)
+    expect(list).toHaveFocus()
     finishLoading()
-    expect(wallpaperStyle()).toContain(desktopWallpapers[1])
-    expect(window.localStorage.getItem(storageKey)).toBe(desktopWallpapers[1])
+    expect(wallpaperStyle()).toContain(choice)
+    expect(window.localStorage.getItem(storageKey)).toBe(choice)
     expect(apply).toBeDisabled()
 
     view.unmount()
     const reopened = showProperties()
-    expect(reopened.list).toHaveValue(desktopWallpapers[1])
+    expect(reopened.list).toHaveValue(choice)
     fireEvent.change(reopened.list, { target: { value: '' } })
     fireEvent.click(reopened.dialog.getByRole('button', { name: 'Apply' }))
     expect(window.localStorage.getItem(storageKey)).toBeNull()
+  })
+
+  it('keeps the existing wallpaper and preference when an explicit choice fails', () => {
+    const [saved, choice] = desktopWallpapers
+    window.localStorage.setItem(storageKey, saved)
+    const { dialog, list } = showProperties()
+    finishLoading()
+    fireEvent.change(list, { target: { value: choice } })
+    fireEvent.click(dialog.getByRole('button', { name: 'OK' }))
+    finishLoading('error')
+
+    expect(wallpaperStyle()).toContain(saved)
+    expect(window.localStorage.getItem(storageKey)).toBe(saved)
+    expect(dialog.getByRole('alert')).toHaveTextContent('Try again')
+    const apply = dialog.getByRole('button', { name: 'Apply' })
+    expect(apply).toBeEnabled()
+    fireEvent.click(apply)
+    finishLoading()
+    expect(dialog.queryByRole('alert')).not.toBeInTheDocument()
+    expect(list).toHaveFocus()
+    expect(wallpaperStyle()).toContain(choice)
+    expect(window.localStorage.getItem(storageKey)).toBe(choice)
   })
 
   it('ignores an unknown saved path and does not persist a canceled draft', () => {

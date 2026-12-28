@@ -2,6 +2,8 @@ import { icons } from '@/lib/icons'
 import { useDesktop } from './DesktopContext'
 import styles from './styles/displayProperties.module.css'
 
+export const DISPLAY_PROPERTIES_SHORTCUT_WIDTH = 90
+
 export function DisplayPropertiesShortcut() {
   const { openProperties } = useDesktop()
 
@@ -9,6 +11,7 @@ export function DisplayPropertiesShortcut() {
     <button
       type="button"
       className={styles.shortcut}
+      style={{ width: DISPLAY_PROPERTIES_SHORTCUT_WIDTH }}
       aria-haspopup="dialog"
       onClick={openProperties}
     >

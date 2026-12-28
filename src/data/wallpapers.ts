@@ -10,6 +10,11 @@ export const desktopWallpapers = [
 
 export type DesktopWallpaperPath = (typeof desktopWallpapers)[number]
 
+export type LoadedDesktopWallpaper = {
+  path: DesktopWallpaperPath
+  url: string
+}
+
 export function isDesktopWallpaper(
   value: string
 ): value is DesktopWallpaperPath {

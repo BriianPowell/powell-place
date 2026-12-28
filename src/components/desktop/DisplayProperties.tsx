@@ -3,6 +3,7 @@ import {
   type DesktopWallpaperPath,
   desktopWallpapers,
   isDesktopWallpaper,
+  type LoadedDesktopWallpaper,
 } from '@/data/wallpapers'
 import styles from './styles/displayProperties.module.css'
 
@@ -11,20 +12,28 @@ type WallpaperPreference = DesktopWallpaperPath | null
 export function DisplayProperties({
   preference,
   activeWallpaper,
+  isApplying,
+  applyError,
   onApply,
+  onDraftChange,
   onClose,
 }: {
   preference: WallpaperPreference
-  activeWallpaper: WallpaperPreference
-  onApply: (wallpaper: WallpaperPreference) => void
+  activeWallpaper: LoadedDesktopWallpaper | null
+  isApplying: boolean
+  applyError: boolean
+  onApply: (wallpaper: WallpaperPreference, onSuccess: () => void) => void
+  onDraftChange: () => void
   onClose: () => void
 }) {
   const id = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const listRef = useRef<HTMLSelectElement>(null)
   const [draft, setDraft] = useState(preference)
-  const changed = draft !== preference
-  const preview = draft ?? activeWallpaper
+  const changed =
+    draft !== preference || (draft !== null && draft !== activeWallpaper?.path)
+  const preview =
+    !draft || draft === activeWallpaper?.path ? activeWallpaper?.url : draft
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -34,12 +43,34 @@ export function DisplayProperties({
     }
   }, [])
 
+  function closeDialog() {
+    dialogRef.current?.close()
+    onClose()
+  }
+
+  function applyDraft(closeWhenSaved: boolean) {
+    if (isApplying) return
+    if (!changed) {
+      if (closeWhenSaved) closeDialog()
+      return
+    }
+
+    // Both actions can become disabled while loading. Keep keyboard focus in the sheet.
+    listRef.current?.focus()
+    onApply(draft, () => {
+      if (closeWhenSaved) closeDialog()
+    })
+  }
+
   return (
     <dialog
       ref={dialogRef}
       className={`win98-window win98-property-sheet ${styles.dialog}`}
       aria-labelledby={`${id}-title`}
-      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault()
+        closeDialog()
+      }}
     >
       <div className="win98-titlebar">
         <span className="win98-titlebar-title" id={`${id}-title`}>
@@ -51,7 +82,7 @@ export function DisplayProperties({
             className="win98-button win98-titlebar-button"
             data-win98-glyph="close"
             aria-label="Close Display Properties"
-            onClick={() => dialogRef.current?.close()}
+            onClick={closeDialog}
           />
         </div>
       </div>
@@ -59,8 +90,7 @@ export function DisplayProperties({
         className={`win98-property-body ${styles.body}`}
         onSubmit={(event) => {
           event.preventDefault()
-          if (changed) onApply(draft)
-          dialogRef.current?.close()
+          applyDraft(true)
         }}
       >
         <div
@@ -109,6 +139,7 @@ export function DisplayProperties({
             value={draft ?? ''}
             onChange={(event) => {
               const { value } = event.currentTarget
+              onDraftChange()
               setDraft(isDesktopWallpaper(value) ? value : null)
             }}
           >
@@ -119,23 +150,30 @@ export function DisplayProperties({
               </option>
             ))}
           </select>
+          {isApplying && (
+            <p className={styles.feedback} role="status">
+              Applying wallpaper…
+            </p>
+          )}
+          {applyError && (
+            <p className={styles.feedback} role="alert">
+              Wallpaper couldn’t load. Your background hasn’t changed. Try
+              again.
+            </p>
+          )}
         </div>
         <div className="win98-property-actions">
-          <button type="submit" className="win98-button">
+          <button type="submit" className="win98-button" disabled={isApplying}>
             OK
           </button>
-          <button
-            type="button"
-            className="win98-button"
-            onClick={() => dialogRef.current?.close()}
-          >
+          <button type="button" className="win98-button" onClick={closeDialog}>
             Cancel
           </button>
           <button
             type="button"
             className="win98-button"
-            disabled={!changed}
-            onClick={() => onApply(draft)}
+            disabled={!changed || isApplying}
+            onClick={() => applyDraft(false)}
           >
             Apply
           </button>

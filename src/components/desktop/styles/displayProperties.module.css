@@ -1,11 +1,11 @@
 .shortcut {
   position: absolute;
   inset-block-start: 10px;
-  inset-inline-start: 6px;
+  left: 0;
   display: grid;
   justify-items: center;
   gap: 4px;
-  width: 84px;
+  max-width: 100%;
   padding: 4px;
   border: 0;
   background: transparent;
@@ -15,13 +15,14 @@
 }
 
 .shortcut:focus-visible {
-  /* Keep the focused shortcut visible even if the browser window covers it. */
-  z-index: 1;
   outline: 1px dotted currentColor;
+  outline-offset: -1px;
   background: var(--chrome-title-start);
 }
 
 .shortcutLabel {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 1px 3px;
   background: var(--chrome-title-start);
   line-height: 1.2;
@@ -81,4 +82,8 @@
   padding: 2px;
   color: var(--content-text);
   font: inherit;
+}
+
+.feedback {
+  margin: 6px 0 0;
 }
