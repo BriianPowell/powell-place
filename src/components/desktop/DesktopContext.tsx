@@ -11,9 +11,12 @@ import {
 
 type DesktopContextValue = {
   isProfileOpen: boolean
+  isPropertiesOpen: boolean
   isBrowserMinimized: boolean
   isBrowserActive: boolean
   toggleProfile: () => void
+  openProperties: () => void
+  closeProperties: () => void
   minimizeBrowser: () => void
   focusBrowser: () => void
   activateBrowser: () => void
@@ -24,6 +27,7 @@ const DesktopContext = createContext<DesktopContextValue | null>(null)
 
 export function DesktopProvider({ children }: { children: ReactNode }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
+  const [isPropertiesOpen, setIsPropertiesOpen] = useState(false)
   const [isBrowserMinimized, setIsBrowserMinimized] = useState(false)
   const [isBrowserActive, setIsBrowserActive] = useState(true)
 
@@ -31,6 +35,13 @@ export function DesktopProvider({ children }: { children: ReactNode }) {
     setIsBrowserActive(false)
     setIsProfileOpen((open) => !open)
   }, [])
+
+  const openProperties = useCallback(() => {
+    setIsBrowserActive(false)
+    setIsPropertiesOpen(true)
+  }, [])
+
+  const closeProperties = useCallback(() => setIsPropertiesOpen(false), [])
 
   const minimizeBrowser = useCallback(() => {
     setIsProfileOpen(false)
@@ -56,9 +67,12 @@ export function DesktopProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       isProfileOpen,
+      isPropertiesOpen,
       isBrowserMinimized,
       isBrowserActive,
       toggleProfile,
+      openProperties,
+      closeProperties,
       minimizeBrowser,
       focusBrowser,
       activateBrowser,
@@ -66,9 +80,12 @@ export function DesktopProvider({ children }: { children: ReactNode }) {
     }),
     [
       isProfileOpen,
+      isPropertiesOpen,
       isBrowserMinimized,
       isBrowserActive,
       toggleProfile,
+      openProperties,
+      closeProperties,
       minimizeBrowser,
       focusBrowser,
       activateBrowser,

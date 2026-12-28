@@ -1,10 +1,26 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
+  type DesktopWallpaperPath,
   desktopWallpapers,
+  isDesktopWallpaper,
+  type LoadedDesktopWallpaper,
   WALLPAPER_REVEAL_TIMEOUT_MS,
 } from '@/data/wallpapers'
+import { DisplayProperties } from './DisplayProperties'
+
+const WALLPAPER_STORAGE_KEY = 'desktop-wallpaper'
+
+function readWallpaperPreference(): DesktopWallpaperPath | null {
+  try {
+    const saved = window.localStorage.getItem(WALLPAPER_STORAGE_KEY)
+    return saved && isDesktopWallpaper(saved) ? saved : null
+  } catch {
+    // Storage may be unavailable, including during server rendering.
+    return null
+  }
+}
 
 function chooseWallpaperIndex() {
   const randomValue =
@@ -15,64 +31,169 @@ function chooseWallpaperIndex() {
   return Math.floor(randomValue * desktopWallpapers.length)
 }
 
-export function DesktopWallpaper() {
+function preloadWallpapers(
+  candidates: readonly DesktopWallpaperPath[],
+  onLoad: (wallpaper: DesktopWallpaperPath) => void,
+  onError: () => void,
+  getUrl: (wallpaper: DesktopWallpaperPath) => string = (wallpaper) => wallpaper
+) {
+  const link = document.createElement('link')
+  let index = 0
+  const cancel = () => {
+    link.onload = null
+    link.onerror = null
+    link.remove()
+  }
+
+  link.rel = 'preload'
+  link.as = 'image'
+  link.dataset.desktopWallpaper = 'true'
+  link.onload = () => {
+    cancel()
+    onLoad(candidates[index])
+  }
+  link.onerror = () => {
+    index++
+    if (index < candidates.length) {
+      link.href = getUrl(candidates[index])
+    } else {
+      cancel()
+      onError()
+    }
+  }
+  link.href = getUrl(candidates[index])
+  document.head.appendChild(link)
+  return cancel
+}
+
+function showWallpaper(url: string) {
+  const root = document.documentElement
+  root.style.setProperty('--desktop-wallpaper', `url("${url}")`)
+  root.classList.add('has-desktop-wallpaper')
+  root.classList.remove('desktop-wallpaper-loading')
+}
+
+export function DesktopWallpaper({
+  isPropertiesOpen,
+  onCloseProperties,
+}: {
+  isPropertiesOpen: boolean
+  onCloseProperties: () => void
+}) {
+  const [preference, setPreference] = useState(readWallpaperPreference)
+  const [activeWallpaper, setActiveWallpaper] =
+    useState<LoadedDesktopWallpaper | null>(null)
+  const initialPreference = useRef(preference)
+  const stopStartup = useRef<(() => void) | null>(null)
+  const stopApply = useRef<(() => void) | null>(null)
+  const failedAttempts = useRef(new Map<DesktopWallpaperPath, number>())
+  const [isApplying, setIsApplying] = useState(false)
+  const [applyError, setApplyError] = useState(false)
+
   useEffect(() => {
     const root = document.documentElement
-    const preloadLink = document.createElement('link')
-    let currentIndex = chooseWallpaperIndex()
-    let attempts = 0
-
-    const revealDesktop = () => {
+    const saved = initialPreference.current
+    const index = saved
+      ? desktopWallpapers.indexOf(saved)
+      : chooseWallpaperIndex()
+    const reveal = () => {
       root.classList.remove('desktop-wallpaper-loading')
     }
-    const revealFallback = window.setTimeout(
-      revealDesktop,
-      WALLPAPER_REVEAL_TIMEOUT_MS
-    )
-
-    root.classList.add('desktop-wallpaper-loading')
-    preloadLink.rel = 'preload'
-    preloadLink.as = 'image'
-    preloadLink.dataset.desktopWallpaper = 'true'
-    document.head.appendChild(preloadLink)
-
-    preloadLink.onload = () => {
-      const wallpaper = desktopWallpapers[currentIndex]
-
-      window.clearTimeout(revealFallback)
-      root.style.setProperty('--desktop-wallpaper', `url("${wallpaper}")`)
-      root.classList.add('has-desktop-wallpaper')
-      revealDesktop()
-    }
-
-    preloadLink.onerror = () => {
-      attempts += 1
-      if (attempts >= desktopWallpapers.length) {
-        window.clearTimeout(revealFallback)
-        revealDesktop()
-        return
+    const timer = window.setTimeout(reveal, WALLPAPER_REVEAL_TIMEOUT_MS)
+    const cancel = preloadWallpapers(
+      [...desktopWallpapers.slice(index), ...desktopWallpapers.slice(0, index)],
+      (wallpaper) => {
+        window.clearTimeout(timer)
+        showWallpaper(wallpaper)
+        setActiveWallpaper({ path: wallpaper, url: wallpaper })
+      },
+      () => {
+        window.clearTimeout(timer)
+        reveal()
       }
-
-      currentIndex = (currentIndex + 1) % desktopWallpapers.length
-      preloadWallpaper(desktopWallpapers[currentIndex])
+    )
+    stopStartup.current = () => {
+      window.clearTimeout(timer)
+      cancel()
     }
-
-    function preloadWallpaper(wallpaper: string) {
-      preloadLink.href = wallpaper
-    }
-
-    preloadWallpaper(desktopWallpapers[currentIndex])
-
     return () => {
-      window.clearTimeout(revealFallback)
-      preloadLink.onload = null
-      preloadLink.onerror = null
-      preloadLink.remove()
+      stopStartup.current?.()
+      stopApply.current?.()
       root.classList.remove('has-desktop-wallpaper')
-      root.classList.remove('desktop-wallpaper-loading')
+      reveal()
       root.style.removeProperty('--desktop-wallpaper')
     }
   }, [])
 
-  return null
+  function savePreference(wallpaper: DesktopWallpaperPath | null) {
+    setPreference(wallpaper)
+    try {
+      if (wallpaper)
+        window.localStorage.setItem(WALLPAPER_STORAGE_KEY, wallpaper)
+      else window.localStorage.removeItem(WALLPAPER_STORAGE_KEY)
+    } catch {
+      // The change still applies to this page when storage is disabled.
+    }
+  }
+
+  function cancelApply() {
+    stopApply.current?.()
+    stopApply.current = null
+    setIsApplying(false)
+    setApplyError(false)
+  }
+
+  function applyWallpaper(
+    wallpaper: DesktopWallpaperPath | null,
+    onSuccess: () => void
+  ) {
+    cancelApply()
+    // Random on load is a preference for the next load, not a new preview selection.
+    if (!wallpaper || wallpaper === activeWallpaper?.path) {
+      savePreference(wallpaper)
+      onSuccess()
+      return
+    }
+
+    setIsApplying(true)
+    const failures = failedAttempts.current.get(wallpaper) ?? 0
+    // Browsers can reuse failed preloads within the same document. Retry with a fresh URL.
+    const url = failures
+      ? `${wallpaper}?wallpaper-retry=${failures}`
+      : wallpaper
+    stopApply.current = preloadWallpapers(
+      [wallpaper],
+      (loaded) => {
+        stopApply.current = null
+        stopStartup.current?.()
+        showWallpaper(url)
+        setActiveWallpaper({ path: loaded, url })
+        savePreference(loaded)
+        setIsApplying(false)
+        onSuccess()
+      },
+      () => {
+        stopApply.current = null
+        failedAttempts.current.set(wallpaper, failures + 1)
+        setIsApplying(false)
+        setApplyError(true)
+      },
+      () => url
+    )
+  }
+
+  return isPropertiesOpen ? (
+    <DisplayProperties
+      preference={preference}
+      activeWallpaper={activeWallpaper}
+      isApplying={isApplying}
+      applyError={applyError}
+      onApply={applyWallpaper}
+      onDraftChange={cancelApply}
+      onClose={() => {
+        cancelApply()
+        onCloseProperties()
+      }}
+    />
+  ) : null
 }

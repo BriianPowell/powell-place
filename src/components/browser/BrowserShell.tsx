@@ -4,16 +4,16 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { MouseEvent, PointerEvent, ReactNode } from 'react'
 import { useDesktop } from '@/components/desktop/DesktopContext'
+import {
+  DISPLAY_PROPERTIES_SHORTCUT_WIDTH,
+  DisplayPropertiesShortcut,
+} from '@/components/desktop/DisplayPropertiesShortcut'
 import { EarthIcon } from '@/components/EarthIcon'
 import { site, tabs } from '@/data/site'
 import { getAddressForPath } from '@/lib/address'
 import { icons } from '@/lib/icons'
 import { activeTabFromPath, getBrowserTitle } from '@/lib/routing'
-import {
-  IconResizeGrip,
-  IconWinMaximize,
-  IconWinMinimize,
-} from './BrowserIcons'
+import { IconResizeGrip } from './BrowserIcons'
 import { BrowserToolbar } from './BrowserToolbar'
 import { StatusPageWebIcon } from './StatusPageWebIcon'
 import { StatusZoneNetworkIcon } from './StatusZoneNetworkIcon'
@@ -70,6 +70,10 @@ export function BrowserShell({ children }: BrowserShellProps) {
         }
       }}
     >
+      {isPositionReady &&
+        (isBrowserMinimized || rect.x >= DISPLAY_PROPERTIES_SHORTCUT_WIDTH) && (
+          <DisplayPropertiesShortcut />
+        )}
       <div
         id="portfolio-browser-window"
         className={`${styles.window} ${isBrowserMinimized ? styles.windowMinimized : ''}`}
@@ -102,7 +106,8 @@ export function BrowserShell({ children }: BrowserShellProps) {
           <div className={styles.windowControls}>
             <button
               type="button"
-              className={`${styles.winBtn} ${styles.winBtnMinimize} win98-button`}
+              className={`${styles.winBtn} win98-button`}
+              data-win98-glyph="minimize"
               aria-label="Minimize to taskbar"
               title="Minimize"
               onPointerDown={stopTitleBarClick}
@@ -110,12 +115,11 @@ export function BrowserShell({ children }: BrowserShellProps) {
                 event.stopPropagation()
                 minimizeBrowser()
               }}
-            >
-              <IconWinMinimize className={styles.winBtnIcon} />
-            </button>
+            />
             <button
               type="button"
-              className={`${styles.winBtn} ${styles.winBtnMaximize} win98-button`}
+              className={`${styles.winBtn} win98-button`}
+              data-win98-glyph={isMaximized ? 'restore' : 'maximize'}
               aria-label={
                 isMaximized
                   ? 'Restore browser window'
@@ -128,9 +132,7 @@ export function BrowserShell({ children }: BrowserShellProps) {
                 event.stopPropagation()
                 toggleMaximize()
               }}
-            >
-              <IconWinMaximize className={styles.winBtnIcon} />
-            </button>
+            />
           </div>
         </div>
 

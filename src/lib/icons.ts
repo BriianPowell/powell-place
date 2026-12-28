@@ -3,9 +3,9 @@ export const icons = {
   earth: '/icons/earth.png',
   html: '/icons/html.png',
   avatar: '/icons/avatar1_win98.png',
+  // Windows 98 Display Properties, archived as display_properties_2.png in alexh/vintage-icons.
+  displayProperties: '/icons/display-properties-win98.png',
   browser: {
-    minimize: '/icons/minimize.svg',
-    maximize: '/icons/maximize.svg',
     back: '/icons/arrow_left.png',
     forward: '/icons/arrow_right.png',
     home: '/icons/home.png',

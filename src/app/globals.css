@@ -2,6 +2,7 @@
 @import '@briianpowell/win98-theme/scrollbar.css';
 @import '@briianpowell/win98-theme/classes.css';
 @import '@briianpowell/win98-theme/window.css';
+@import '@briianpowell/win98-theme/widgets.css';
 @import '../theme/desktop.css';
 
 @font-face {
