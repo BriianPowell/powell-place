@@ -6,7 +6,7 @@ import { useDesktop } from './DesktopContext'
 import styles from './styles/profilePanel.module.css'
 
 export function ProfilePanel() {
-  const { isProfileOpen, deactivateBrowser, openProperties } = useDesktop()
+  const { isProfileOpen, deactivateBrowser } = useDesktop()
 
   return (
     <div
@@ -21,14 +21,6 @@ export function ProfilePanel() {
         <span className={styles.spineLabel}>{site.website.pretty}</span>
       </div>
       <div className={styles.menuBody}>
-        <button
-          type="button"
-          className={`win98-button ${styles.displayProperties}`}
-          aria-haspopup="dialog"
-          onClick={openProperties}
-        >
-          Display Properties
-        </button>
         <Sidebar />
       </div>
     </div>
