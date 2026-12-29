@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { EarthIcon } from '@/components/EarthIcon'
 import { site } from '@/data/site'
 import { formatTaskbarClock } from '@/lib/formatClock'
+import { icons } from '@/lib/icons'
 import { activeTabFromPath, getTaskbarAppLabel } from '@/lib/routing'
 import { useDesktop } from './DesktopContext'
 import { StartButtonIcon } from './StartButtonIcon'
@@ -57,6 +58,23 @@ export function Taskbar() {
           <span className={styles.startLabel}>Start</span>
         </button>
       </div>
+
+      <div className={styles.taskbarSeparator} aria-hidden />
+
+      <button
+        type="button"
+        className={styles.quickLaunchButton}
+        aria-label="Open Internet Explorer"
+        title="Internet Explorer"
+        onClick={focusBrowser}
+      >
+        <EarthIcon
+          className={styles.quickLaunchIcon}
+          src={icons.browser.internetExplorerSmall}
+          width={18}
+          height={18}
+        />
+      </button>
 
       <div className={styles.taskbarSeparator} aria-hidden />
 

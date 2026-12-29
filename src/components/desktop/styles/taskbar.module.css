@@ -20,6 +20,36 @@
   composes: win98-taskbar-separator from global;
 }
 
+.quickLaunchButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+}
+
+.quickLaunchButton:hover {
+  border-color: var(--bevel-raised-border);
+}
+
+.quickLaunchButton:active {
+  border-color: var(--bevel-sunken-border);
+}
+
+.quickLaunchButton:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -3px;
+}
+
+.quickLaunchIcon {
+  display: block;
+  image-rendering: pixelated;
+}
+
 .startBtn {
   composes: win98-taskbar-button from global;
   gap: 5px;

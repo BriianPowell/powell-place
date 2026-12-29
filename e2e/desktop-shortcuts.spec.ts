@@ -25,7 +25,10 @@ test('shortcuts snap back over the browser but can cross it to reach wallpaper',
 }) => {
   await page.goto('/about')
   const browser = page.getByRole('application')
-  const explorer = page.getByRole('button', { name: 'Internet Explorer' })
+  const explorer = page.getByRole('button', {
+    name: 'Internet Explorer',
+    exact: true,
+  })
   const properties = page.getByRole('button', { name: 'Display Properties' })
   await expect(explorer).toBeVisible()
   await expect(properties).toBeVisible()
@@ -67,7 +70,10 @@ test('Close removes the browser from the taskbar and Explorer reopens it', async
   const taskbarBrowser = taskbar.getByRole('button', {
     name: /(?:Show|Restore) browser/,
   })
-  const explorer = page.getByRole('button', { name: 'Internet Explorer' })
+  const explorer = page.getByRole('button', {
+    name: 'Internet Explorer',
+    exact: true,
+  })
 
   await browser.getByRole('button', { name: 'Minimize to taskbar' }).click()
   await expect(browser).toBeHidden()
@@ -86,6 +92,34 @@ test('Close removes the browser from the taskbar and Explorer reopens it', async
   await page.keyboard.press('Enter')
   await expect(browser).toBeFocused()
   await expect(taskbarBrowser).toBeVisible()
+  await expect(page).toHaveURL(/\/about$/)
+})
+
+test('the taskbar shortcut restores or reopens Internet Explorer', async ({
+  page,
+}) => {
+  await page.goto('/about')
+  const browser = page.getByRole('application')
+  const taskbar = page.getByRole('contentinfo', { name: 'Taskbar' })
+  const start = taskbar.getByRole('button', { name: /^Start/ })
+  const launch = taskbar.getByRole('button', { name: 'Open Internet Explorer' })
+  const runningApp = taskbar.getByRole('button', {
+    name: /(?:Show|Restore) browser/,
+  })
+  await expect(launch).toBeVisible()
+  expect((await boxOf(start)).x).toBeLessThan((await boxOf(launch)).x)
+  expect((await boxOf(launch)).x).toBeLessThan((await boxOf(runningApp)).x)
+
+  await browser.getByRole('button', { name: 'Minimize to taskbar' }).click()
+  await expect(browser).toBeHidden()
+  await launch.click()
+  await expect(browser).toBeVisible()
+
+  await browser.getByRole('button', { name: 'Close browser window' }).click()
+  await expect(runningApp).toHaveCount(0)
+  await launch.press('Enter')
+  await expect(browser).toBeVisible()
+  await expect(runningApp).toBeVisible()
   await expect(page).toHaveURL(/\/about$/)
 })
 
@@ -136,7 +170,7 @@ test('the Explorer icon stays transparent in light and dark mode', async ({
 }) => {
   await page.goto('/about')
   const icon = page
-    .getByRole('button', { name: 'Internet Explorer' })
+    .getByRole('button', { name: 'Internet Explorer', exact: true })
     .locator('img')
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme })
@@ -156,7 +190,10 @@ test('the Explorer icon keeps a transparent outline in forced dark colors', asyn
   await page.emulateMedia({ colorScheme: 'dark', forcedColors: 'active' })
   await page.goto('/about')
 
-  const shortcut = page.getByRole('button', { name: 'Internet Explorer' })
+  const shortcut = page.getByRole('button', {
+    name: 'Internet Explorer',
+    exact: true,
+  })
   const icon = shortcut.locator('img')
   await expect(icon).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await expect(icon).toHaveCSS('filter', /drop-shadow/)
