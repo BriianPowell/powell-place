@@ -75,9 +75,13 @@ function showWallpaper(url: string) {
 
 export function DesktopWallpaper({
   isPropertiesOpen,
+  isPropertiesActive,
+  onActivateProperties,
   onCloseProperties,
 }: {
   isPropertiesOpen: boolean
+  isPropertiesActive: boolean
+  onActivateProperties: () => void
   onCloseProperties: () => void
 }) {
   const [preference, setPreference] = useState(readWallpaperPreference)
@@ -186,8 +190,10 @@ export function DesktopWallpaper({
     <DisplayProperties
       preference={preference}
       activeWallpaper={activeWallpaper}
+      isActive={isPropertiesActive}
       isApplying={isApplying}
       applyError={applyError}
+      onActivate={onActivateProperties}
       onApply={applyWallpaper}
       onDraftChange={cancelApply}
       onClose={() => {

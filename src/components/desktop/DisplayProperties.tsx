@@ -6,22 +6,27 @@ import {
   type LoadedDesktopWallpaper,
 } from '@/data/wallpapers'
 import styles from './styles/displayProperties.module.css'
+import { useDialogDrag } from './useDialogDrag'
 
 type WallpaperPreference = DesktopWallpaperPath | null
 
 export function DisplayProperties({
   preference,
   activeWallpaper,
+  isActive,
   isApplying,
   applyError,
+  onActivate,
   onApply,
   onDraftChange,
   onClose,
 }: {
   preference: WallpaperPreference
   activeWallpaper: LoadedDesktopWallpaper | null
+  isActive: boolean
   isApplying: boolean
   applyError: boolean
+  onActivate: () => void
   onApply: (wallpaper: WallpaperPreference, onSuccess: () => void) => void
   onDraftChange: () => void
   onClose: () => void
@@ -29,6 +34,7 @@ export function DisplayProperties({
   const id = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const listRef = useRef<HTMLSelectElement>(null)
+  const { position, titleBarEvents } = useDialogDrag(dialogRef)
   const [draft, setDraft] = useState(preference)
   const changed =
     draft !== preference || (draft !== null && draft !== activeWallpaper?.path)
@@ -37,11 +43,13 @@ export function DisplayProperties({
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
-    if (dialog && !dialog.open) {
-      dialog.showModal()
+    if (!dialog) return
+    const opening = !dialog.open
+    if (opening) dialog.show()
+    if (isActive && (opening || !dialog.contains(document.activeElement))) {
       listRef.current?.focus()
     }
-  }, [])
+  }, [isActive])
 
   function closeDialog() {
     dialogRef.current?.close()
@@ -67,12 +75,24 @@ export function DisplayProperties({
       ref={dialogRef}
       className={`win98-window win98-property-sheet ${styles.dialog}`}
       aria-labelledby={`${id}-title`}
-      onCancel={(event) => {
-        event.preventDefault()
-        closeDialog()
+      style={
+        position
+          ? { inset: 'auto', margin: 0, left: position.x, top: position.y }
+          : undefined
+      }
+      onFocusCapture={onActivate}
+      onPointerDown={onActivate}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && !event.defaultPrevented) {
+          event.preventDefault()
+          closeDialog()
+        }
       }}
     >
-      <div className="win98-titlebar">
+      <div
+        className={`win98-titlebar ${styles.titleBar}${isActive ? '' : ' win98-titlebar-inactive'}`}
+        {...titleBarEvents}
+      >
         <span className="win98-titlebar-title" id={`${id}-title`}>
           Display Properties
         </span>

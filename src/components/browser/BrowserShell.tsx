@@ -3,7 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { MouseEvent, PointerEvent, ReactNode } from 'react'
+import { useCallback, useState } from 'react'
 import { useDesktop } from '@/components/desktop/DesktopContext'
+import { DesktopContextMenu } from '@/components/desktop/DesktopContextMenu'
+import { DesktopWallpaper } from '@/components/desktop/DesktopWallpaper'
 import { DisplayPropertiesShortcut } from '@/components/desktop/DisplayPropertiesShortcut'
 import { EarthIcon } from '@/components/EarthIcon'
 import { site, tabs } from '@/data/site'
@@ -26,6 +29,11 @@ type BrowserShellProps = {
 
 export function BrowserShell({ children }: BrowserShellProps) {
   const pathname = usePathname()
+  const [menuPosition, setMenuPosition] = useState<{
+    x: number
+    y: number
+  } | null>(null)
+  const dismissMenu = useCallback(() => setMenuPosition(null), [])
   const active = activeTabFromPath(pathname)
   const {
     desktopRef,
@@ -39,7 +47,12 @@ export function BrowserShell({ children }: BrowserShellProps) {
   const {
     isBrowserActive,
     isBrowserMinimized,
+    isPropertiesActive,
+    isPropertiesInFront,
+    isPropertiesOpen,
     activateBrowser,
+    activateProperties,
+    closeProperties,
     deactivateBrowser,
     minimizeBrowser,
   } = useDesktop()
@@ -66,6 +79,16 @@ export function BrowserShell({ children }: BrowserShellProps) {
           deactivateBrowser()
         }
       }}
+      onContextMenu={(event) => {
+        if (event.target !== event.currentTarget) return
+
+        event.preventDefault()
+        const bounds = event.currentTarget.getBoundingClientRect()
+        setMenuPosition({
+          x: event.clientX - bounds.left,
+          y: event.clientY - bounds.top,
+        })
+      }}
     >
       {isPositionReady && (
         <DisplayPropertiesShortcut
@@ -86,6 +109,7 @@ export function BrowserShell({ children }: BrowserShellProps) {
           top: rect.y,
           width: rect.width,
           height: rect.height,
+          zIndex: isPropertiesOpen && !isPropertiesInFront ? 2 : undefined,
           visibility: isPositionReady ? 'visible' : 'hidden',
         }}
       >
@@ -203,6 +227,15 @@ export function BrowserShell({ children }: BrowserShellProps) {
           </button>
         </div>
       </div>
+      <DesktopWallpaper
+        isPropertiesOpen={isPropertiesOpen}
+        isPropertiesActive={isPropertiesActive}
+        onActivateProperties={activateProperties}
+        onCloseProperties={closeProperties}
+      />
+      {menuPosition && (
+        <DesktopContextMenu {...menuPosition} onDismiss={dismissMenu} />
+      )}
     </div>
   )
 }

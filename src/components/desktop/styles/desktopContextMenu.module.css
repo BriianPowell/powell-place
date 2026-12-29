@@ -1,0 +1,7 @@
+.menu {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  min-width: min(10rem, 100%);
+  max-width: 100%;
+}

@@ -14,7 +14,7 @@ const storageKey = 'desktop-wallpaper'
 // jsdom does not implement the dialog methods. Native focus and Escape are browser checks.
 beforeEach(() => {
   Object.defineProperties(HTMLDialogElement.prototype, {
-    showModal: {
+    show: {
       configurable: true,
       value(this: HTMLDialogElement) {
         this.open = true
@@ -32,13 +32,18 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
-  Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal')
+  Reflect.deleteProperty(HTMLDialogElement.prototype, 'show')
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'close')
 })
 
 function showProperties(onClose = vi.fn()) {
   const view = render(
-    <DesktopWallpaper isPropertiesOpen onCloseProperties={onClose} />
+    <DesktopWallpaper
+      isPropertiesOpen
+      isPropertiesActive
+      onActivateProperties={() => {}}
+      onCloseProperties={onClose}
+    />
   )
   const dialog = within(
     screen.getByRole('dialog', { name: 'Display Properties' })

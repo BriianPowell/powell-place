@@ -23,7 +23,15 @@
   pointer-events: auto;
 }
 
-/* Either the strip to the right of the browser or the one below it can fit the shortcut. */
+/* Use the next desktop slot inward if either exposed strip can fit it there. */
+@container desktop-shortcut (width >= calc(96px + max(104px, 8em))) or (height >= calc(136px + 2.4em)) {
+  .shortcut {
+    right: 104px;
+    bottom: 88px;
+  }
+}
+
+/* Fall back to the corner, then to Start if the browser covers both slots. */
 @container desktop-shortcut (width < max(104px, 8em)) and (height < calc(56px + 2.4em)) {
   .shortcut {
     display: none;
@@ -50,7 +58,12 @@
 }
 
 .dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: auto;
   width: min(390px, calc(100% - 24px));
+  height: fit-content;
   max-height: calc(100% - 24px);
 }
 
@@ -58,8 +71,9 @@
   display: none;
 }
 
-.dialog::backdrop {
-  background: transparent;
+.titleBar {
+  cursor: move;
+  touch-action: none;
 }
 
 .body {

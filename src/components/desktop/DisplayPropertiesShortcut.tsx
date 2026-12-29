@@ -27,8 +27,8 @@ export function DisplayPropertiesShortcut({
           alt=""
           aria-hidden="true"
           className={styles.shortcutIcon}
-          width={28}
-          height={28}
+          width={32}
+          height={32}
           decoding="async"
         />
         <span className={styles.shortcutLabel}>
