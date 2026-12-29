@@ -6,6 +6,8 @@ export const icons = {
   // Windows 98 Display Properties, archived as display_properties_2.png in alexh/vintage-icons.
   displayProperties: '/icons/display-properties-win98.png',
   browser: {
+    internetExplorer: '/icons/internet-explorer-win98.png',
+    internetExplorerSmall: '/icons/internet-explorer-win98-small.png',
     back: '/icons/arrow_left.png',
     forward: '/icons/arrow_right.png',
     home: '/icons/home.png',

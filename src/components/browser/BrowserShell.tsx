@@ -6,8 +6,8 @@ import type { MouseEvent, PointerEvent, ReactNode } from 'react'
 import { useCallback, useState } from 'react'
 import { useDesktop } from '@/components/desktop/DesktopContext'
 import { DesktopContextMenu } from '@/components/desktop/DesktopContextMenu'
+import { DesktopShortcut } from '@/components/desktop/DesktopShortcut'
 import { DesktopWallpaper } from '@/components/desktop/DesktopWallpaper'
-import { DisplayPropertiesShortcut } from '@/components/desktop/DisplayPropertiesShortcut'
 import { EarthIcon } from '@/components/EarthIcon'
 import { site, tabs } from '@/data/site'
 import { getAddressForPath } from '@/lib/address'
@@ -54,7 +54,9 @@ export function BrowserShell({ children }: BrowserShellProps) {
     activateProperties,
     closeProperties,
     deactivateBrowser,
+    focusBrowser,
     minimizeBrowser,
+    openProperties,
   } = useDesktop()
 
   const stopTitleBarClick = (event: MouseEvent | PointerEvent) => {
@@ -91,10 +93,40 @@ export function BrowserShell({ children }: BrowserShellProps) {
       }}
     >
       {isPositionReady && (
-        <DisplayPropertiesShortcut
-          browserRight={isBrowserMinimized ? 0 : rect.x + rect.width}
-          browserBottom={isBrowserMinimized ? 0 : rect.y + rect.height}
-        />
+        <>
+          <DesktopShortcut
+            desktopRef={desktopRef}
+            placement="top-left"
+            browserBounds={isBrowserMinimized ? null : rect}
+            availableSpace={{
+              left: 0,
+              top: 0,
+              width: isBrowserMinimized ? '100%' : rect.x,
+              height: isBrowserMinimized ? '100%' : rect.y,
+            }}
+            icon={icons.browser.internetExplorer}
+            onActivate={focusBrowser}
+          >
+            Internet
+            <br />
+            Explorer
+          </DesktopShortcut>
+          <DesktopShortcut
+            desktopRef={desktopRef}
+            browserBounds={isBrowserMinimized ? null : rect}
+            availableSpace={{
+              left: isBrowserMinimized ? 0 : rect.x + rect.width,
+              top: isBrowserMinimized ? 0 : rect.y + rect.height,
+            }}
+            icon={icons.displayProperties}
+            onActivate={openProperties}
+            opensDialog
+          >
+            Display
+            <br />
+            Properties
+          </DesktopShortcut>
+        </>
       )}
       <div
         id="portfolio-browser-window"
@@ -123,7 +155,7 @@ export function BrowserShell({ children }: BrowserShellProps) {
             className={styles.titleIcon}
             width={16}
             height={16}
-            src={icons.html}
+            src={icons.browser.internetExplorerSmall}
           />
           <span className={styles.titleText}>{getBrowserTitle(active)}</span>
           <div className={styles.windowControls}>

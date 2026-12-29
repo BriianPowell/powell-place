@@ -21,21 +21,54 @@
   text-align: center;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: none;
+  user-select: none;
 }
 
 /* Use the next desktop slot inward if either exposed strip can fit it there. */
 @container desktop-shortcut (width >= calc(96px + max(104px, 8em))) or (height >= calc(136px + 2.4em)) {
-  .shortcut {
+  .shortcutArea[data-placement='bottom-right']
+    .shortcut:not([data-positioned]) {
     right: 104px;
     bottom: 88px;
   }
 }
 
-/* Fall back to the corner, then to Start if the browser covers both slots. */
+/* Use the corner when space is tight; hide the automatic slot if covered. */
 @container desktop-shortcut (width < max(104px, 8em)) and (height < calc(56px + 2.4em)) {
-  .shortcut {
+  .shortcut:not([data-positioned]) {
     display: none;
   }
+}
+
+.shortcutArea[data-placement='top-left'] .shortcut:not([data-positioned]) {
+  inset: 8px auto auto 8px;
+}
+
+/* Step left if the browser leaves too little room for the preferred slot. */
+@container desktop-shortcut (width >= calc(96px + max(104px, 8em))) {
+  .shortcutArea[data-placement='top-left'] .shortcut:not([data-positioned]) {
+    inset: 88px auto auto 104px;
+  }
+}
+
+@container desktop-shortcut (width >= calc(192px + max(104px, 8em))) or (height >= calc(136px + 2.4em)) {
+  .shortcutArea[data-placement='top-left'] .shortcut:not([data-positioned]) {
+    inset: 88px auto auto 200px;
+  }
+}
+
+.shortcut[data-positioned] {
+  right: auto;
+  bottom: auto;
+}
+
+.shortcutArea[data-dragging] {
+  z-index: 3;
+}
+
+.shortcutArea[data-dragging] .shortcut {
+  cursor: grabbing;
 }
 
 .shortcut:focus-visible {

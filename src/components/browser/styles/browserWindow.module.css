@@ -11,6 +11,8 @@
 .window {
   composes: win98-window from global;
   position: absolute;
+  /* Keep the browser's tab and content layers inside the window. */
+  z-index: 0;
   min-width: clamp(0px, 100%, 420px);
   min-height: clamp(0px, 100%, 360px);
 }
