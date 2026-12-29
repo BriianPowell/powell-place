@@ -122,6 +122,13 @@ test('Display Properties uses the browser title bar and close-button sizing', as
     )
     await expect(dialogClose).toHaveCSS(property, expected)
   }
+  const maskOf = (button: Locator) =>
+    button.evaluate(
+      (element) => getComputedStyle(element, '::before').maskImage
+    )
+  const browserGlyph = await maskOf(browserClose)
+  expect(browserGlyph).toContain('data:image/svg+xml')
+  expect(await maskOf(dialogClose)).toBe(browserGlyph)
 })
 
 test('the Explorer icon stays transparent in light and dark mode', async ({

@@ -3,7 +3,7 @@
  *
  * The chrome and content colours, the font stack and the small spacing steps come from
  * @briianpowell/win98-theme (imported in globals.css). Anything defined here is either specific to
- * this site (desktop, taskbar, content washes) or a deliberate override of a package value: the
+ * this site (desktop, taskbar, content washes) or a deliberate override of a package default: the
  * package's own rules sit in a CSS layer, so these unlayered declarations win.
  */
 :root {
@@ -28,6 +28,11 @@
   --font-ui: var(--font-win95);
   --font-body: var(--font-win95);
   --font-display: var(--font-win95);
+}
+
+/* Use a heavier close glyph in both the browser and Display Properties captions. */
+.win98-titlebar-button[data-win98-glyph='close'] {
+  --caption-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'><path d='M0 1h3v1H0zM9 1h3v1H9z M1 2h3v1H1zM8 2h3v1H8z M2 3h3v1H2zM7 3h3v1H7z M3 4h6v1H3z M4 5h4v2H4z M3 7h6v1H3z M2 8h3v1H2zM7 8h3v1H7z M1 9h3v1H1zM8 9h3v1H8z M0 10h3v1H0zM9 10h3v1H9z'/></svg>");
 }
 
 @media (prefers-color-scheme: dark) {
