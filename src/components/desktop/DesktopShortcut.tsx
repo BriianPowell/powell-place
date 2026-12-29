@@ -36,6 +36,7 @@ export function DesktopShortcut({
   availableSpace,
   browserBounds,
   icon,
+  iconClassName,
   children,
   onActivate,
   opensDialog,
@@ -45,6 +46,7 @@ export function DesktopShortcut({
   availableSpace: CSSProperties
   browserBounds: (Point & Size) | null
   icon: string
+  iconClassName?: string
   children: ReactNode
   onActivate: () => void
   opensDialog?: boolean
@@ -134,16 +136,25 @@ export function DesktopShortcut({
     const session = drag.current
     if (!session || session.pointerId !== event.pointerId) return
     drag.current = null
-    if (session.moved && event.type !== 'pointerup') {
-      const desktop = desktopRef.current
-      setPosition(
-        session.previousPosition && desktop
-          ? clampPosition(
-              session.previousPosition,
-              event.currentTarget,
-              desktop
-            )
+    const desktop = desktopRef.current
+    if (session.moved && desktop) {
+      const { left, top } = desktop.getBoundingClientRect()
+      const x = event.clientX - left
+      const y = event.clientY - top
+      const releasedOverBrowser =
+        browserBounds &&
+        x >= browserBounds.x &&
+        y >= browserBounds.y &&
+        x < browserBounds.x + browserBounds.width &&
+        y < browserBounds.y + browserBounds.height
+
+      const nextPosition =
+        event.type === 'pointerup' && !releasedOverBrowser
+          ? { x: x - session.offset.x, y: y - session.offset.y }
           : session.previousPosition
+      setPosition(
+        nextPosition &&
+          clampPosition(nextPosition, event.currentTarget, desktop)
       )
     }
     setIsDragging(false)
@@ -189,7 +200,11 @@ export function DesktopShortcut({
           alt=""
           aria-hidden="true"
           draggable={false}
-          className={styles.shortcutIcon}
+          className={
+            iconClassName
+              ? `${styles.shortcutIcon} ${iconClassName}`
+              : styles.shortcutIcon
+          }
           width={32}
           height={32}
           decoding="async"

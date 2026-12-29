@@ -28,3 +28,9 @@ jobs:
 
       - name: Run checks
         run: npm run check
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Test desktop interactions
+        run: npm run test:e2e

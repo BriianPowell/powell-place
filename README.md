@@ -113,6 +113,10 @@ npm run format:check      # Prettier — check only
 npm run check             # manifest + typecheck + tests + lint + format:check
 ```
 
+For the desktop browser tests run by CI, install Chromium and Firefox with
+`npx playwright install chromium firefox`, then run `npm run test:e2e`. The
+test runner builds and starts the site locally.
+
 After `npm install`, **Husky** runs a **pre-commit** hook via **lint-staged**: staged `*.{js,ts,tsx}` files get `eslint --fix` and Prettier; staged `*.{css,json,md}` get Prettier only.
 
 ESLint rules match [collective/.eslintrc.js](https://github.com/BriianPowell/collective/blob/master/.eslintrc.js) (import order, `prefer-template`, `no-console`, etc.), plus `next/core-web-vitals`. Prettier uses `.prettierrc.js` and `.editorconfig`.

@@ -14,4 +14,4 @@
 
 Start button: 26×26 px; tray: 18×16 px; status zone: 14×14 px (pixelated rendering).
 
-The Internet Explorer icons are from [alexh/vintage-icons](https://github.com/alexh/vintage-icons/tree/HEAD/static/icons): `msie1_0.png` (32×32) and `msie1_4.png` (16×16).
+The Internet Explorer icons are from [alexh/vintage-icons](https://github.com/alexh/vintage-icons/tree/HEAD/static/icons): `msie1_1.png` (brighter 32×32 variant) and `msie1_4.png` (16×16).

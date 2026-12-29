@@ -41,6 +41,21 @@
   image-rendering: crisp-edges;
 }
 
+.explorerShortcutIcon {
+  /* The blue pixels need a consistent backdrop on both light and dark wallpapers. */
+  background-color: var(--chrome-highlight);
+  box-shadow:
+    0 0 0 2px var(--chrome-highlight),
+    0 0 0 3px var(--chrome-dark);
+}
+
+@media (forced-colors: active) {
+  .explorerShortcutIcon {
+    /* The PNG's blue pixels are fixed; keep their contrasting tile, too. */
+    forced-color-adjust: none;
+  }
+}
+
 .titleText {
   composes: win98-titlebar-title from global;
 }

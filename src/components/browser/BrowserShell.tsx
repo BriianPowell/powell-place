@@ -105,6 +105,7 @@ export function BrowserShell({ children }: BrowserShellProps) {
               height: isBrowserMinimized ? '100%' : rect.y,
             }}
             icon={icons.browser.internetExplorer}
+            iconClassName={styles.explorerShortcutIcon}
             onActivate={focusBrowser}
           >
             Internet
