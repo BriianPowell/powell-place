@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { MouseEvent, PointerEvent, ReactNode } from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { useDesktop } from '@/components/desktop/DesktopContext'
 import { DesktopContextMenu } from '@/components/desktop/DesktopContextMenu'
 import { DesktopShortcut } from '@/components/desktop/DesktopShortcut'
@@ -29,6 +29,9 @@ type BrowserShellProps = {
 
 export function BrowserShell({ children }: BrowserShellProps) {
   const pathname = usePathname()
+  const browserWindowRef = useRef<HTMLDivElement>(null)
+  const explorerShortcutRef = useRef<HTMLButtonElement>(null)
+  const wasBrowserClosed = useRef(false)
   const [menuPosition, setMenuPosition] = useState<{
     x: number
     y: number
@@ -46,18 +49,29 @@ export function BrowserShell({ children }: BrowserShellProps) {
   } = useDraggableResizable()
   const {
     isBrowserActive,
-    isBrowserMinimized,
+    browserState,
     isPropertiesActive,
     isPropertiesInFront,
     isPropertiesOpen,
     activateBrowser,
     activateProperties,
+    closeBrowser,
     closeProperties,
     deactivateBrowser,
     focusBrowser,
     minimizeBrowser,
     openProperties,
   } = useDesktop()
+  const isBrowserHidden = browserState !== 'visible'
+
+  useLayoutEffect(() => {
+    if (browserState === 'closed') {
+      explorerShortcutRef.current?.focus({ preventScroll: true })
+    } else if (wasBrowserClosed.current) {
+      browserWindowRef.current?.focus({ preventScroll: true })
+    }
+    wasBrowserClosed.current = browserState === 'closed'
+  }, [browserState])
 
   const stopTitleBarClick = (event: MouseEvent | PointerEvent) => {
     activateBrowser()
@@ -96,13 +110,14 @@ export function BrowserShell({ children }: BrowserShellProps) {
         <>
           <DesktopShortcut
             desktopRef={desktopRef}
+            shortcutRef={explorerShortcutRef}
             placement="top-left"
-            browserBounds={isBrowserMinimized ? null : rect}
+            browserBounds={isBrowserHidden ? null : rect}
             availableSpace={{
               left: 0,
               top: 0,
-              width: isBrowserMinimized ? '100%' : rect.x,
-              height: isBrowserMinimized ? '100%' : rect.y,
+              width: isBrowserHidden ? '100%' : rect.x,
+              height: isBrowserHidden ? '100%' : rect.y,
             }}
             icon={icons.browser.internetExplorer}
             iconClassName={styles.explorerShortcutIcon}
@@ -114,10 +129,10 @@ export function BrowserShell({ children }: BrowserShellProps) {
           </DesktopShortcut>
           <DesktopShortcut
             desktopRef={desktopRef}
-            browserBounds={isBrowserMinimized ? null : rect}
+            browserBounds={isBrowserHidden ? null : rect}
             availableSpace={{
-              left: isBrowserMinimized ? 0 : rect.x + rect.width,
-              top: isBrowserMinimized ? 0 : rect.y + rect.height,
+              left: isBrowserHidden ? 0 : rect.x + rect.width,
+              top: isBrowserHidden ? 0 : rect.y + rect.height,
             }}
             icon={icons.displayProperties}
             onActivate={openProperties}
@@ -130,10 +145,12 @@ export function BrowserShell({ children }: BrowserShellProps) {
         </>
       )}
       <div
+        ref={browserWindowRef}
         id="portfolio-browser-window"
-        className={`${styles.window} ${isBrowserMinimized ? styles.windowMinimized : ''}`}
+        className={`${styles.window} ${isBrowserHidden ? styles.windowHidden : ''}`}
         role="application"
-        aria-hidden={isBrowserMinimized}
+        tabIndex={-1}
+        aria-hidden={isBrowserHidden}
         aria-label={`${site.name} — Portfolio`}
         onFocusCapture={activateBrowser}
         onPointerDown={activateBrowser}
@@ -188,6 +205,15 @@ export function BrowserShell({ children }: BrowserShellProps) {
                 event.stopPropagation()
                 toggleMaximize()
               }}
+            />
+            <button
+              type="button"
+              className={`${styles.winBtn} win98-button`}
+              data-win98-glyph="close"
+              aria-label="Close browser window"
+              title="Close"
+              onPointerDown={stopTitleBarClick}
+              onClick={closeBrowser}
             />
           </div>
         </div>

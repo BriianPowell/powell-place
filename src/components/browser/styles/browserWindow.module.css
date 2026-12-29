@@ -17,7 +17,7 @@
   min-height: clamp(0px, 100%, 360px);
 }
 
-.windowMinimized {
+.windowHidden {
   display: none;
 }
 
@@ -41,18 +41,11 @@
   image-rendering: crisp-edges;
 }
 
-.explorerShortcutIcon {
-  /* The blue pixels need a consistent backdrop on both light and dark wallpapers. */
-  background-color: var(--chrome-highlight);
-  box-shadow:
-    0 0 0 2px var(--chrome-highlight),
-    0 0 0 3px var(--chrome-dark);
-}
-
 @media (forced-colors: active) {
   .explorerShortcutIcon {
-    /* The PNG's blue pixels are fixed; keep their contrasting tile, too. */
+    /* Outline the opaque pixels without filling the transparent backdrop. */
     forced-color-adjust: none;
+    filter: drop-shadow(0 0 1px CanvasText) drop-shadow(0 0 1px CanvasText);
   }
 }
 

@@ -32,6 +32,7 @@ function clampPosition(
 
 export function DesktopShortcut({
   desktopRef,
+  shortcutRef,
   placement = 'bottom-right',
   availableSpace,
   browserBounds,
@@ -42,6 +43,7 @@ export function DesktopShortcut({
   opensDialog,
 }: {
   desktopRef: RefObject<HTMLDivElement | null>
+  shortcutRef?: RefObject<HTMLButtonElement | null>
   placement?: 'top-left' | 'bottom-right'
   availableSpace: CSSProperties
   browserBounds: (Point & Size) | null
@@ -54,7 +56,8 @@ export function DesktopShortcut({
   const [position, setPosition] = useState<Point | null>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [size, setSize] = useState<Size | null>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
+  const internalRef = useRef<HTMLButtonElement>(null)
+  const buttonRef = shortcutRef ?? internalRef
   const suppressClick = useRef(false)
   const drag = useRef<{
     pointerId: number
@@ -85,7 +88,7 @@ export function DesktopShortcut({
     observer.observe(desktop)
     observer.observe(button, { box: 'border-box' })
     return () => observer.disconnect()
-  }, [desktopRef])
+  }, [buttonRef, desktopRef])
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return

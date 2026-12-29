@@ -17,11 +17,12 @@ export function Taskbar() {
   const {
     isProfileOpen,
     isBrowserActive,
-    isBrowserMinimized,
+    browserState,
     toggleProfile,
     focusBrowser,
     deactivateBrowser,
   } = useDesktop()
+  const isBrowserMinimized = browserState === 'minimized'
   const [time, setTime] = useState<string | null>(null)
   const startButtonClassName = `${styles.startBtn} win98-button ${
     isProfileOpen ? `${styles.startBtnPressed} win98-button-pressed` : ''
@@ -60,17 +61,19 @@ export function Taskbar() {
       <div className={styles.taskbarSeparator} aria-hidden />
 
       <div className={styles.taskbarApps}>
-        <button
-          type="button"
-          className={appButtonClassName}
-          aria-label={`${getTaskbarAppLabel(active)} — ${isBrowserMinimized ? 'Restore' : 'Show'} browser`}
-          aria-pressed={isBrowserActive}
-          title={isBrowserMinimized ? 'Restore portfolio' : 'Show portfolio'}
-          onClick={focusBrowser}
-        >
-          <EarthIcon className={styles.appIconImg} width={16} height={16} />
-          <span>{site.name}</span>
-        </button>
+        {browserState !== 'closed' && (
+          <button
+            type="button"
+            className={appButtonClassName}
+            aria-label={`${getTaskbarAppLabel(active)} — ${isBrowserMinimized ? 'Restore' : 'Show'} browser`}
+            aria-pressed={isBrowserActive}
+            title={isBrowserMinimized ? 'Restore portfolio' : 'Show portfolio'}
+            onClick={focusBrowser}
+          >
+            <EarthIcon className={styles.appIconImg} width={16} height={16} />
+            <span>{site.name}</span>
+          </button>
+        )}
       </div>
 
       <div className={styles.tray} aria-label="Notification area">

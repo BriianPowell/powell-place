@@ -73,7 +73,7 @@ export function DisplayProperties({
   return (
     <dialog
       ref={dialogRef}
-      className={`win98-window win98-property-sheet ${styles.dialog}`}
+      className={`win98-window ${styles.dialog}`}
       aria-labelledby={`${id}-title`}
       style={
         position
@@ -107,7 +107,7 @@ export function DisplayProperties({
         </div>
       </div>
       <form
-        className={`win98-property-body ${styles.body}`}
+        className={`win98-property-sheet win98-property-body ${styles.body}`}
         onSubmit={(event) => {
           event.preventDefault()
           applyDraft(true)

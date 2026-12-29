@@ -9,18 +9,21 @@ import {
   useState,
 } from 'react'
 
+type BrowserState = 'visible' | 'minimized' | 'closed'
+
 type DesktopContextValue = {
   isProfileOpen: boolean
   isPropertiesOpen: boolean
   isPropertiesActive: boolean
   isPropertiesInFront: boolean
-  isBrowserMinimized: boolean
+  browserState: BrowserState
   isBrowserActive: boolean
   toggleProfile: () => void
   openProperties: () => void
   activateProperties: () => void
   closeProperties: () => void
   minimizeBrowser: () => void
+  closeBrowser: () => void
   focusBrowser: () => void
   activateBrowser: () => void
   deactivateBrowser: () => void
@@ -31,7 +34,7 @@ const DesktopContext = createContext<DesktopContextValue | null>(null)
 export function DesktopProvider({ children }: { children: ReactNode }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const [isPropertiesOpen, setIsPropertiesOpen] = useState(false)
-  const [isBrowserMinimized, setIsBrowserMinimized] = useState(false)
+  const [browserState, setBrowserState] = useState<BrowserState>('visible')
   const [activeWindow, setActiveWindow] = useState<
     'browser' | 'properties' | null
   >('browser')
@@ -59,7 +62,13 @@ export function DesktopProvider({ children }: { children: ReactNode }) {
 
   const minimizeBrowser = useCallback(() => {
     setIsProfileOpen(false)
-    setIsBrowserMinimized(true)
+    setBrowserState('minimized')
+    setActiveWindow(null)
+  }, [])
+
+  const closeBrowser = useCallback(() => {
+    setIsProfileOpen(false)
+    setBrowserState('closed')
     setActiveWindow(null)
   }, [])
 
@@ -70,7 +79,7 @@ export function DesktopProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const focusBrowser = useCallback(() => {
-    setIsBrowserMinimized(false)
+    setBrowserState('visible')
     activateBrowser()
   }, [activateBrowser])
 
@@ -84,13 +93,14 @@ export function DesktopProvider({ children }: { children: ReactNode }) {
       isPropertiesOpen,
       isPropertiesActive: activeWindow === 'properties',
       isPropertiesInFront,
-      isBrowserMinimized,
+      browserState,
       isBrowserActive: activeWindow === 'browser',
       toggleProfile,
       openProperties,
       activateProperties,
       closeProperties,
       minimizeBrowser,
+      closeBrowser,
       focusBrowser,
       activateBrowser,
       deactivateBrowser,
@@ -99,13 +109,14 @@ export function DesktopProvider({ children }: { children: ReactNode }) {
       isProfileOpen,
       isPropertiesOpen,
       isPropertiesInFront,
-      isBrowserMinimized,
+      browserState,
       activeWindow,
       toggleProfile,
       openProperties,
       activateProperties,
       closeProperties,
       minimizeBrowser,
+      closeBrowser,
       focusBrowser,
       activateBrowser,
       deactivateBrowser,
